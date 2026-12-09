@@ -2058,7 +2058,7 @@ initStoreProFeatures();renderPlus();renderCart();
     if(!token()){ toast('التعديل محفوظ على الموبايل. عشان يظهر للعملاء اضغط حفظ المفتاح من الإعداد.',true); tokenBox(); return; }
     toast('بننشر على الموقع...',true);
     publishData().then(function(){
-      toast('تم النشر ✓ أي عميل يفتح الموقع دلوقتي هيشوف التعديل.');
+      toast('تم النشر ✓ التعديل بقى على السيرفر، والعميل هيشوفه خلال دقايق (جت هب بياخد شوية عشان يحدّث).',true);
     }).catch(function(e){
       if(e&&e.code==='no_token'){ tokenBox(); return; }
       toast('التعديل محفوظ على الموبايل بس، والنشر ماحصلش ('+((e&&e.message)||'مشكلة نت')+'). بيحاول تاني لما تحفظ.',true);

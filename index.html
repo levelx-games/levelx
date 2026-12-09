@@ -693,8 +693,17 @@ button{filter:none}
     var notes=(g.notes||[]).filter(Boolean).map(function(n,i){
       return '<div class="'+(i?'offer-note':'lang-note')+'">'+esc(n)+'</div>';
     }).join('');
-    return '<article class="card" data-id="'+esc(g.id||'')+'" data-desc="'+esc(g.desc||'')+'">'+cover+
-      '<div class="info"><h3>'+esc(g.title)+'</h3><p style="color:#8d9bb0">'+esc(g.platform||'')+'</p>'+
+    var platRaw=String(g.platform||'');
+    var plats=[];
+    if(/ps5/i.test(platRaw)) plats.push('ps5');
+    if(/ps4/i.test(platRaw)) plats.push('ps4');
+    var edSrc=eds.map(function(e){return e.label;}).join(' ')+' '+platRaw;
+    var edList=[];
+    if(/primary/i.test(edSrc)) edList.push('primary');
+    if(/secondary/i.test(edSrc)) edList.push('secondary');
+    var platBadge=plats.length===2?'PS5 + PS4':(plats.length===1?plats[0].toUpperCase():'');
+    return '<article class="card" data-id="'+esc(g.id||'')+'" data-desc="'+esc(g.desc||'')+'" data-plat="'+plats.join(' ')+'" data-ed="'+edList.join(' ')+'">'+cover+
+      '<div class="info">'+(platBadge?'<span class="lx-plat-badge">'+esc(platBadge)+'</span>':'')+'<h3>'+esc(g.title)+'</h3><p style="color:#8d9bb0">'+esc(g.platform||'')+'</p>'+
       notes+rows+buys+'<button class="game-details-btn" type="button">التفاصيل</button></div></article>';
   }
 
@@ -918,7 +927,7 @@ function toggleCart(force){const p=document.getElementById('cartPanel');if(force
 function viewProduct(title,desc,price){document.getElementById('modalTitle').textContent=title;document.getElementById('modalDesc').textContent=desc;document.getElementById('modalPrice').textContent=price;document.getElementById('productModal').classList.add('show')}
 function closeModal(e){if(!e||e.target.id==='productModal')document.getElementById('productModal').classList.remove('show')}
 let activeStoreFilter='all';
-function filterCards(){const input=document.getElementById('search');const q=(input.value||'').trim().toLowerCase();let matches=0;document.querySelectorAll('#products .card').forEach(c=>{const text=c.innerText.toLowerCase();const filterOk=activeStoreFilter==='all'||text.includes(activeStoreFilter.toLowerCase());const ok=filterOk&&(!q||text.includes(q));c.style.display=ok?'':'none';if(ok)matches++});document.querySelectorAll('#plusList .ps-group').forEach(g=>{g.style.display=!q||g.innerText.toLowerCase().includes(q)?'':'none'});const count=document.getElementById('searchResultCount');if(count)count.textContent=(q||activeStoreFilter!=='all')?(matches+' نتيجة مطابقة'):'';let empty=document.getElementById('searchEmpty');if((q||activeStoreFilter!=='all')&&matches===0){if(!empty){empty=document.createElement('div');empty.id='searchEmpty';empty.className='search-empty';empty.innerHTML='<b>🔎 مفيش نتائج</b><span>جرّب فلتر أو اسم لعبة تاني.</span>';document.getElementById('products').appendChild(empty)}}else if(empty)empty.remove()}
+function filterCards(){ if(window.lxApplyFilters) return window.lxApplyFilters(); }
 function jumpToBundle(term){
  const wanted=String(term||'').toLowerCase();
  const cards=[...document.querySelectorAll('#products .card')];
@@ -939,10 +948,13 @@ function checkout(){
  window.open('https://wa.me/201285549170?text='+encodeURIComponent(text),'_blank');
 }
 function setStoreFilter(filter){
-  activeStoreFilter=filter||'all';
-  const buttons=document.querySelectorAll('#storeFilterBar .store-filter-btn');
-  buttons.forEach(b=>b.classList.toggle('active',(b.getAttribute('data-filter')||'all')===activeStoreFilter));
-  filterCards();
+  const f=filter||'all';
+  activeStoreFilter=f;
+  if(!window.lxFilter) window.lxFilter={platform:'all',edition:'all',q:''};
+  if(f==='all'){ window.lxFilter.platform='all'; window.lxFilter.edition='all'; }
+  else if(f==='PS5'||f==='PS4'){ window.lxFilter.platform=f.toLowerCase(); window.lxFilter.edition='all'; }
+  else { window.lxFilter.edition=f.toLowerCase(); window.lxFilter.platform='all'; }
+  if(window.lxApplyFilters) window.lxApplyFilters();
 }
 function initStoreProFeatures(){const ratingMap={"Marvel’s Spider-Man 2":[4.9,128],"Red Dead Redemption 2":[4.9,214],"Grand Theft Auto V GTA 5":[4.8,176],"Assassin's Creed Mirage Deluxe Edition":[4.7,94],"Ghost of Tsushima DIRECTOR’S CUT":[4.9,151],"God of War Ragnarök":[4.9,189],"WWE 2K26":[4.6,67],"A Way Out":[4.8,83],"Devil May Cry 5 Deluxe Edition":[4.8,72],"Metro Saga Bundle":[4.7,54],"Uncharted 4 + The Lost Legacy":[4.9,111]};const badgeMap={"Red Dead Redemption 2":"🔥 الأكثر مبيعًا","Marvel’s Spider-Man 2":"⭐ مميز","Ghost of Tsushima DIRECTOR’S CUT":"🔥 الأكثر طلبًا","God of War Ragnarök":"⭐ مميز","Uncharted 4 + The Lost Legacy":"🎁 Bundle"};document.querySelectorAll('#products .card').forEach(card=>{if(card.dataset.lxEnh==='1')return;card.dataset.lxEnh='1';const name=card.querySelector('h3')?.textContent.trim()||'';if(badgeMap[name]){const badge=document.createElement('div');badge.className='store-badge';badge.textContent=badgeMap[name];card.appendChild(badge)}const r=ratingMap[name]||[4.7,40];const rating=document.createElement('div');rating.className='store-rating';rating.innerHTML='<span class="stars">★★★★★</span><span>'+r[0]+'</span><small>('+r[1]+' تقييم)</small>';const info=card.querySelector('.info');const h3=info?.querySelector('h3');if(h3&&info)h3.insertAdjacentElement('afterend',rating)});document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(btn=>{btn.onclick=function(e){e.preventDefault();setStoreFilter(this.getAttribute('data-filter')||'all');};}); filterCards();}
 initStoreProFeatures();renderPlus();renderCart();
@@ -1339,12 +1351,114 @@ initStoreProFeatures();renderPlus();renderCart();
 @media(max-width:600px){#plusList.plus-games-grid .psplus-card-img{height:clamp(132px,42vw,180px) !important;padding:8px !important}}
 </style>
 
+<style id="lx-filter-fix-style">
+#products.grid .card.lx-hide{display:none!important}
+.lx-plat-badge{display:inline-flex;align-self:flex-start;align-items:center;font-size:10px;font-weight:800;letter-spacing:.6px;color:#0a0a0a;background:#d4af37;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.lx-chip-n{display:inline-block;min-width:16px;padding:0 4px;margin-inline-start:5px;border-radius:9px;background:#ffffff26;font-size:11px;font-weight:800}
+.lx-filter.active .lx-chip-n,.store-filter-btn.active .lx-chip-n{background:#0000001f}
+</style>
+<script id="lx-filter-engine">
+(function(){
+  window.lxFilter=window.lxFilter||{platform:'all',edition:'all',q:''};
+  function cards(){ var g=document.getElementById('products'); return g?[].slice.call(g.querySelectorAll(':scope > .card')):[]; }
+  function tokens(v){ return String(v||'').split(' ').filter(Boolean); }
+  function ok(card,f){
+    var pl=tokens(card.dataset.plat), ed=tokens(card.dataset.ed);
+    if(f.platform!=='all'&&pl.indexOf(f.platform)<0) return false;
+    if(f.edition!=='all'&&ed.indexOf(f.edition)<0) return false;
+    if(f.q&&card.innerText.toLowerCase().indexOf(f.q)<0) return false;
+    return true;
+  }
+  function priceOf(c){
+    var v=[].slice.call(c.querySelectorAll('[data-egp-price]')).map(function(x){return Number(x.dataset.egpPrice);}).filter(Number.isFinite);
+    return v.length?Math.min.apply(null,v):Number.MAX_SAFE_INTEGER;
+  }
+  function syncChips(f){
+    document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(function(b){
+      var v=b.getAttribute('data-filter')||'all', on=false;
+      if(v==='all') on=(f.platform==='all'&&f.edition==='all');
+      else if(v==='PS5'||v==='PS4') on=(f.platform===v.toLowerCase());
+      else on=(f.edition===v.toLowerCase());
+      b.classList.toggle('active',on);
+    });
+    document.querySelectorAll('.lx-filter').forEach(function(b){
+      b.classList.toggle('active',(b.dataset.platform||'all')===f.platform);
+    });
+  }
+  function setChipLabel(btn,n){
+    if(!btn.dataset.lxLabel) btn.dataset.lxLabel=(btn.textContent||'').trim();
+    btn.innerHTML=btn.dataset.lxLabel+' <span class="lx-chip-n">'+n+'</span>';
+  }
+  function chipCounts(f){
+    var list=cards();
+    var base=list.filter(function(c){ return !f.q||c.innerText.toLowerCase().indexOf(f.q)>=0; });
+    function count(p,e){ return base.filter(function(c){ var pl=tokens(c.dataset.plat),ed=tokens(c.dataset.ed);
+      if(p!=='all'&&pl.indexOf(p)<0) return false; if(e!=='all'&&ed.indexOf(e)<0) return false; return true; }).length; }
+    document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(function(b){
+      var v=b.getAttribute('data-filter')||'all';
+      if(v==='all') setChipLabel(b,count('all','all'));
+      else if(v==='PS5'||v==='PS4') setChipLabel(b,count(v.toLowerCase(),'all'));
+      else setChipLabel(b,count('all',v.toLowerCase()));
+    });
+    document.querySelectorAll('.lx-filter').forEach(function(b){ setChipLabel(b,count(b.dataset.platform||'all','all')); });
+  }
+  window.lxApplyFilters=function(){
+    var grid=document.getElementById('products'); if(!grid) return;
+    var f=window.lxFilter;
+    var list=cards();
+    list.forEach(function(c,i){ if(c.dataset.lxIdx==null) c.dataset.lxIdx=String(i); });
+    var sort=document.getElementById('lxSort'), mode=sort?sort.value:'default';
+    list.sort(function(a,b){
+      if(mode==='default') return Number(a.dataset.lxIdx)-Number(b.dataset.lxIdx);
+      return mode==='low'?priceOf(a)-priceOf(b):priceOf(b)-priceOf(a);
+    });
+    list.forEach(function(c){ grid.appendChild(c); });
+    var n=0;
+    list.forEach(function(c){
+      var show=ok(c,f);
+      c.classList.toggle('lx-hide',!show);
+      c.hidden=!show;
+      c.style.display=show?'':'none';
+      if(show) n++;
+    });
+    var filterOn=(f.platform!=='all'||f.edition!=='all'||!!f.q);
+    var sc=document.getElementById('searchResultCount');
+    if(sc) sc.textContent=filterOn?(n+' نتيجة مطابقة'):'';
+    var lc=document.getElementById('lxCount');
+    if(lc){
+      var why=[];
+      if(f.platform==='ps5') why.push('PS5'); if(f.platform==='ps4') why.push('PS4');
+      if(f.edition==='primary') why.push('Primary'); if(f.edition==='secondary') why.push('Secondary');
+      lc.textContent=n===1?'لعبة واحدة'+(why.length?' متاحة على '+why.join(' + '):''):
+        ('بيتم عرض '+n+' لعبة'+(why.length?' متاحة على '+why.join(' + '):''));
+    }
+    var empty=document.getElementById('searchEmpty');
+    if(filterOn&&n===0){ if(!empty){ empty=document.createElement('div'); empty.id='searchEmpty'; empty.className='search-empty';
+        empty.innerHTML='<b>\ud83d\udd0e \u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u0626\u062c</b><span>\u062c\u0631\u0651\u0628 \u0641\u0644\u062a\u0631 \u0623\u0648 \u0627\u0633\u0645 \u0644\u0639\u0628\u0629 \u062a\u0627\u0646\u064a.</span>';
+        grid.appendChild(empty); } } else if(empty) empty.remove();
+    syncChips(f);
+    chipCounts(f);
+  };
+  window.lxSetPlatform=function(p){ window.lxFilter.platform=p||'all'; window.lxFilter.edition='all'; window.lxApplyFilters(); };
+  function wire(){
+    document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(function(b){
+      b.onclick=function(e){ e.preventDefault(); setStoreFilter(b.getAttribute('data-filter')||'all'); };
+    });
+    document.querySelectorAll('.lx-filter').forEach(function(b){
+      b.onclick=function(e){ e.preventDefault(); window.lxSetPlatform(b.dataset.platform||'all'); };
+    });
+    var sort=document.getElementById('lxSort');
+    if(sort) sort.onchange=function(){ window.lxApplyFilters(); };
+    var inp=document.getElementById('search');
+    if(inp) inp.oninput=function(){ window.lxFilter.q=(inp.value||'').trim().toLowerCase(); window.lxApplyFilters(); };
+    window.lxApplyFilters();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
+})();
+</script>
 <script id="lx-discovery-demo-script">
 (function(){
   var grid=document.getElementById('products'); if(!grid) return;
-  var filters=[].slice.call(document.querySelectorAll('.lx-filter'));
-  var sort=document.getElementById('lxSort'), count=document.getElementById('lxCount');
-  var platform='all';
   function allCards(){ return [].slice.call(grid.querySelectorAll(':scope > .card')); }
   function tagFeatured(){
     allCards().slice(0,3).forEach(function(card){
@@ -1355,37 +1469,10 @@ initStoreProFeatures();renderPlus();renderCart();
       }
     });
   }
-  function apply(){
-    var original=allCards();
-    var visible=original.filter(function(card){
-      var h=card.querySelector('h3');
-      var text=(card.innerText+' '+(h?h.innerText:'')).toLowerCase();
-      return platform==='all' || new RegExp('(^|[^a-z0-9])'+platform+'([^a-z0-9]|$)','i').test(text);
-    });
-    var mode=sort?sort.value:'default';
-    if(mode!=='default'){
-      visible.sort(function(a,b){
-        var get=function(c){
-          var v=[].slice.call(c.querySelectorAll('[data-egp-price]')).map(function(x){return Number(x.dataset.egpPrice);}).filter(Number.isFinite);
-          return v.length?Math.min.apply(null,v):0;
-        };
-        return mode==='low'?get(a)-get(b):get(b)-get(a);
-      });
-    }
-    original.forEach(function(c){ c.hidden=true; });
-    visible.forEach(function(c){ c.hidden=false; grid.appendChild(c); });
-    if(count) count.textContent='بيتم عرض '+visible.length+' لعبة';
-  }
-  filters.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      platform=btn.dataset.platform;
-      filters.forEach(function(x){ x.classList.toggle('active',x===btn); });
-      apply();
-    });
-  });
-  if(sort) sort.addEventListener('change',apply);
-  window.lxRefreshDiscovery=function(){ tagFeatured(); apply(); };
-  tagFeatured(); apply();
+  window.lxTagFeatured=tagFeatured;
+  window.lxRefreshDiscovery=function(){ tagFeatured(); if(window.lxApplyFilters) window.lxApplyFilters(); };
+  tagFeatured();
+  if(window.lxApplyFilters) window.lxApplyFilters();
 })();
 </script>
 

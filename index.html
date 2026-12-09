@@ -466,6 +466,8 @@ button{filter:none}
 @media(max-width:700px){.lx-main-nav{padding:8px 9px}.lx-nav-inner{display:flex;overflow-x:auto;gap:7px;scrollbar-width:none;padding-bottom:2px}.lx-nav-inner::-webkit-scrollbar{display:none}.lx-nav-item{flex:0 0 auto;min-width:112px;justify-content:flex-start;padding:10px 11px}.lx-nav-icon{font-size:19px}.lx-nav-copy b{font-size:12px}.lx-nav-copy small{font-size:9px}}
 </style>
 <style id="lx-discovery-demo-style">.lx-discovery{margin:24px auto 14px;max-width:1200px;padding:24px;border:1px solid #343434;border-radius:20px;background:linear-gradient(135deg,#151515,#080808);color:#fff;box-shadow:0 16px 45px #0008}.lx-discovery-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.lx-discovery h2{font-size:clamp(22px,3vw,32px);margin:6px 0}.lx-discovery p{margin:0;color:#bdbdbd;line-height:1.7}.lx-kicker{font-size:11px;letter-spacing:2px;color:#aaa;font-weight:800}.lx-live{border:1px solid #555;border-radius:30px;padding:9px 13px;white-space:nowrap;font-size:12px;color:#ddd}.lx-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-inline-end:7px;box-shadow:0 0 12px #fff}.lx-tools-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}.lx-platform-filters{display:flex;gap:8px;flex-wrap:wrap}.lx-filter{border:1px solid #555;background:#101010;color:#eee;border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.2s}.lx-filter:hover,.lx-filter.active{background:#fff;color:#000;border-color:#fff}.lx-sort-wrap{display:flex;align-items:center;gap:9px;color:#ccc;font-size:13px}.lx-sort-wrap select{background:#090909;color:#fff;border:1px solid #555;border-radius:10px;padding:10px 12px;outline:none}.lx-discovery-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #333;margin-top:18px;padding-top:13px;color:#aaa;font-size:12px}.lx-feature-tag{display:inline-flex;align-items:center;border:1px solid #777;border-radius:30px;padding:5px 9px;font-size:10px;color:#fff;margin-bottom:8px;background:#111}@media(max-width:600px){.lx-discovery{margin:18px 10px 12px;padding:17px;border-radius:15px}.lx-discovery-head{align-items:flex-start;flex-direction:column}.lx-tools-row{align-items:stretch}.lx-sort-wrap{justify-content:space-between}.lx-sort-wrap select{flex:1;max-width:65%}.lx-discovery-foot{font-size:11px}}</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
 </head>
 <body>
 <div id="voiceIntro" class="levelx-entrance lx-intro-new">
@@ -2077,6 +2079,139 @@ initStoreProFeatures();renderPlus();renderCart();
   var loc=localData();
   if(loc&&loc.pending&&token()){ setTimeout(doPublish,1500); }
   window.lxPublish=doPublish;
+})();
+
+</script>
+<script id="lx-features-script">
+/* LEVEL X - selling layer: how to buy, WhatsApp share, trailer slot, installable app */
+(function(){
+  'use strict';
+  var WA='201285549170';
+  var SITE='https://levelx-games.github.io/levelx/';
+  var TRAILERS={}; /* game title -> YouTube id, filled when a verified trailer exists */
+
+  var CSS=''
+  +'.lx-howto{margin:26px auto 10px;max-width:1100px;padding:0 14px;direction:rtl}'
+  +'.lx-howto-title{font-size:22px;margin:0 0 14px;color:#fff;text-align:center}'
+  +'.lx-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}'
+  +'.lx-step{background:linear-gradient(160deg,#0d131d,#0a0f18);border:1px solid #1e2b3d;border-radius:16px;padding:14px}'
+  +'.lx-step-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e8eef7;color:#05070d;font-weight:800;margin-bottom:8px}'
+  +'.lx-step h3{margin:0 0 6px;font-size:15px;color:#fff}'
+  +'.lx-step p{margin:0;font-size:13px;line-height:1.7;color:#9fb0c6}'
+  +'.lx-guarantee{margin-top:12px;background:#0b1420;border:1px solid #23405f;border-right:3px solid #57e389;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.8;color:#cfe0f2}'
+  +'.lx-howto-cta{display:flex;justify-content:center;margin-top:12px}'
+  +'.lx-howto-cta a{background:#25d366;color:#04240f;font-weight:800;text-decoration:none;border-radius:12px;padding:11px 18px;font-size:14px}'
+  +'.lx-share{display:block;text-align:center;margin-top:6px;padding:9px;border-radius:10px;background:#12202f;color:#cfe0f2;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #24364d}'
+  +'.lx-share:active{transform:scale(.99)}'
+  +'.lx-trailer{margin:10px 0;border-radius:14px;overflow:hidden;background:#0a0f18;border:1px solid #1e2b3d}'
+  +'.lx-trailer iframe{display:block;width:100%;aspect-ratio:16/9;border:0}'
+  +'.lx-trailer a{display:block;text-align:center;padding:12px;color:#cfe0f2;text-decoration:none;font-size:13px;font-weight:700}'
+  +'.lx-install{position:fixed;left:12px;bottom:12px;z-index:9998;background:#e8eef7;color:#05070d;border:0;border-radius:999px;padding:11px 16px;font:800 13px system-ui;box-shadow:0 6px 24px rgba(0,0,0,.45)}';
+
+  function style(){ if(document.getElementById('lxFeatCss')) return; var s=document.createElement('style'); s.id='lxFeatCss'; s.textContent=CSS; document.head.appendChild(s); }
+
+  /* 1 - how to buy + guarantee, right under the hero */
+  function howto(){
+    if(document.getElementById('howto')) return;
+    var hero=document.querySelector('.lx-home-hero');
+    if(!hero) return;
+    var el=document.createElement('section');
+    el.className='lx-howto'; el.id='howto'; el.setAttribute('aria-label','طريقة الشراء');
+    el.innerHTML='<h2 class="lx-howto-title">إزاي تشتري؟ 3 خطوات بس</h2>'
+      +'<div class="lx-steps">'
+      +'<div class="lx-step"><div class="lx-step-n">1</div><h3>اختار اللعبة أو الاشتراك</h3><p>افتح <b>الألعاب</b> أو <b>اشتراكات بلس</b>، دوس <b>التفاصيل</b> تشوف النسخ والأسعار، وبعدها <b>أضف للسلة</b>.</p></div>'
+      +'<div class="lx-step"><div class="lx-step-n">2</div><h3>ابعت الطلب على واتساب</h3><p>من السلة دوس <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي، وبنرد عليك لتأكيد طريقة الدفع والاستلام.</p></div>'
+      +'<div class="lx-step"><div class="lx-step-n">3</div><h3>استلم التفعيل</h3><p>بعد التأكيد بنبعتلك تفعيل الحساب على واتساب، عادةً خلال 35 دقيقة، وبنمشي معاك خطوة بخطوة لحد ما اللعبة تشتغل.</p></div>'
+      +'</div>'
+      +'<div class="lx-guarantee"><b>🛡️ الضمان:</b> لو حصلت أي مشكلة في خطوات التفعيل بنساعدك لحد ما تتحل، حسب نوع المنتج. بنتكلم معاك قبل وبعد الطلب على واتساب، وكل تفاصيل Primary وSecondary والأسعار ظاهرة قبل ما تضيف للسلة.</div>'
+      +'<div class="lx-howto-cta"><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أسأل على لعبة قبل ما أشتري')+'" target="_blank" rel="noopener">💬 اسأل قبل ما تشتري</a></div>';
+    hero.insertAdjacentElement('afterend', el);
+  }
+
+  /* 2 - WhatsApp share on every game card */
+  function share(){
+    var cards=document.querySelectorAll('#products .card');
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      if(card.querySelector('.lx-share')) continue;
+      var h=card.querySelector('h3'); if(!h) continue;
+      var title=h.textContent.trim();
+      var a=document.createElement('a');
+      a.className='lx-share'; a.target='_blank'; a.rel='noopener nofollow';
+      a.href='https://wa.me/?text='+encodeURIComponent(title+' — من متجر LEVEL X\n'+SITE);
+      a.textContent='📤 شير اللعبة';
+      (card.querySelector('.info')||card).appendChild(a);
+    }
+  }
+
+  /* 3 - trailer inside the game details popup */
+  function trailer(){
+    var modal=document.getElementById('gameDetailsModal');
+    if(!modal||!modal.classList.contains('show')) return;
+    var t=((document.getElementById('detailsTitle')||{}).textContent||'').trim();
+    var slot=document.getElementById('lxTrailer');
+    if(!slot){
+      slot=document.createElement('div'); slot.id='lxTrailer'; slot.className='lx-trailer';
+      var cover=document.getElementById('detailsCover');
+      if(cover&&cover.parentNode) cover.insertAdjacentElement('afterend',slot); else modal.appendChild(slot);
+    }
+    var id=TRAILERS[t];
+    var want=id?('https://www.youtube.com/embed/'+id+'?rel=0'):'';
+    if(slot.getAttribute('data-src')===want) return;
+    slot.setAttribute('data-src',want);
+    if(id){
+      slot.innerHTML='<iframe src="'+want+'" title="تريلر '+t.replace(/"/g,'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    }else{
+      slot.innerHTML='<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(t+' official trailer')+'" target="_blank" rel="noopener">▶ شوف تريلر '+t+' على يوتيوب</a>';
+    }
+  }
+  function clearTrailer(){
+    var slot=document.getElementById('lxTrailer');
+    if(slot){ slot.removeAttribute('data-src'); slot.innerHTML=''; }
+  }
+
+  /* 4 - installable on the phone home screen */
+  var deferred=null;
+  function installButton(){
+    if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches) return;
+    if(document.getElementById('lxInstall')) return;
+    var b=document.createElement('button');
+    b.id='lxInstall'; b.type='button'; b.className='lx-install';
+    b.textContent='📲 ثبّت المتجر على شاشتك';
+    b.onclick=function(){ if(deferred){ deferred.prompt(); deferred=null; } b.remove(); };
+    document.body.appendChild(b);
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; installButton(); });
+  window.addEventListener('appinstalled',function(){ var b=document.getElementById('lxInstall'); if(b) b.remove(); });
+
+  function pwa(){
+    if(!document.querySelector('link[rel=manifest]')){
+      var l=document.createElement('link'); l.rel='manifest'; l.href='manifest.json'; document.head.appendChild(l);
+    }
+    if(!document.querySelector('meta[name=theme-color]')){
+      var m=document.createElement('meta'); m.name='theme-color'; m.content='#05070d'; document.head.appendChild(m);
+    }
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){}); });
+    }
+  }
+
+  function all(){ howto(); share(); }
+  function boot(){
+    style(); pwa(); all();
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.game-details-btn'):null;
+      if(!b) return;
+      setTimeout(trailer,90);
+    },true);
+    var modal=document.getElementById('gameDetailsModal');
+    if(modal&&window.MutationObserver){ new MutationObserver(function(){ if(!modal.classList.contains('show')) clearTrailer(); }).observe(modal,{attributes:true,attributeFilter:['class']}); }
+    var grid=document.getElementById('products');
+    if(grid&&window.MutationObserver){ new MutationObserver(function(){ share(); }).observe(grid,{childList:true}); }
+    if(typeof window.lxRenderBuyers==='function'){ var r=window.lxRenderBuyers; window.lxRenderBuyers=function(){ var x=r.apply(this,arguments); share(); return x; }; }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  setTimeout(all,800); setTimeout(all,2500);
 })();
 
 </script>

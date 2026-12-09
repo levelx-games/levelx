@@ -2215,6 +2215,14 @@ initStoreProFeatures();renderPlus();renderCart();
 })();
 
 </script>
+<style id="lx-intro-contrast">
+/* intro loading bar: make filled vs empty unmistakable (visual only, logic untouched) */
+#voiceIntro .lx-intro-progress{height:9px!important;background:#2a2f3a!important;border:1px solid #5b6473!important;border-radius:99px!important;overflow:hidden!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.9)!important}
+#voiceIntro .lx-intro-progress #loadingBar{position:relative!important;height:100%!important;background:#ffffff!important;border-radius:99px!important;box-shadow:0 0 12px rgba(255,255,255,.95)!important;transition:width .08s linear!important}
+#voiceIntro .lx-intro-progress #loadingBar:after{content:"";position:absolute;right:0;top:-1px;bottom:-1px;width:7px;background:#ffd54a;border-radius:99px;box-shadow:0 0 12px #ffd54a}
+#voiceIntro .lx-intro-loading strong{font-size:24px!important;color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.55)}
+#voiceIntro .lx-intro-loading span{color:#e8e8e8!important}
+</style>
 </body>
 </html>
 

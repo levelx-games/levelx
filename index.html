@@ -1909,6 +1909,11 @@ initStoreProFeatures();renderPlus();renderCart();
     if(!eds.length){ alert('ضيف سعر واحد على الأقل'); return; }
     var games=D().games||[];
     var note=($('lxadEdNote').value||'').trim();
+    var editingOld=editingId?games.filter(function(x){return x.id===editingId;})[0]:null;
+    /* the form edits only the first note: keep any extra notes the game already has */
+    var keptNotes=(editingOld&&Array.isArray(editingOld.notes))?editingOld.notes.slice():[];
+    if(note){ if(keptNotes.length) keptNotes[0]=note; else keptNotes=[note]; }
+    else if(keptNotes.length){ keptNotes.shift(); }
     var obj={
       id: editingId||uid(),
       title:name,
@@ -1916,12 +1921,12 @@ initStoreProFeatures();renderPlus();renderCart();
       cover:coverValue||'',
       desc:($('lxadEdDesc').value||'').trim(),
       badge:$('lxadEdBadge').value||'',
-      notes: note?[note]:[],
+      notes:keptNotes,
       editions:eds,
       hidden:false
     };
     if(editingId){
-      var old=games.filter(function(x){return x.id===editingId;})[0];
+      var old=editingOld;
       if(old && old.hidden) obj.hidden=true;
       D().games=games.map(function(x){return x.id===editingId?obj:x;});
     }else{

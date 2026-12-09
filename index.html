@@ -641,6 +641,18 @@ button{filter:none}
   }
   var DEFAULTS=parseDefault();
   var data=readLocal()||DEFAULTS;
+  /* the published catalogue has no ids, and the admin list finds a game by id:
+     give every game a stable id derived from its title and position. */
+  function slugId(t,i){
+    var s=String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,18);
+    return 'g-'+(s||'game')+'-'+i;
+  }
+  function ensureIds(d){
+    if(!d||!Array.isArray(d.games)) return d;
+    d.games.forEach(function(g,i){ if(g&&!g.id) g.id=slugId(g.title,i); });
+    return d;
+  }
+  ensureIds(data);
 
   /* A newer price list shipped in the file replaces the locally stored one,
      while games added on this device are kept. */
@@ -655,7 +667,7 @@ button{filter:none}
 
   window.lxStore={
     LS_KEY:LS_KEY,
-    get:function(){return data;},
+    get:function(){return ensureIds(data);},
     set:function(d){data=d;},
     defaults:function(){return DEFAULTS;},
     local:function(){return readLocal();},
@@ -1771,7 +1783,8 @@ initStoreProFeatures();renderPlus();renderCart();
   function renderGamesList(){
     var box=$('lxadGames'); if(!box) return;
     var q=($('lxadSearch').value||'').trim().toLowerCase();
-    var games=(D().games||[]).filter(function(g){ return !q || (g.title||'').toLowerCase().indexOf(q)>-1; });
+    var all=D().games||[];
+    var games=all.filter(function(g){ return !q || (g.title||'').toLowerCase().indexOf(q)>-1; });
     $('lxadCount').textContent=(D().games||[]).length+' لعبة في المتجر';
     if(!games.length){ box.innerHTML='<div class="lxad-empty">مفيش ألعاب هنا.<br>اضغط «+ لعبة» وابدأ تضيف.</div>'; return; }
     box.innerHTML=games.map(function(g){
@@ -1779,7 +1792,7 @@ initStoreProFeatures();renderPlus();renderCart();
       var thumb=g.cover
         ? '<img src="'+esc(g.cover)+'" alt="" loading="lazy">'
         : '<div class="lxad-noimg">'+esc((g.title||'').slice(0,12))+'</div>';
-      return '<div class="lxad-item" data-id="'+esc(g.id)+'">'+thumb+
+      return '<div class="lxad-item" data-id="'+esc(g.id||'')+'" data-idx="'+all.indexOf(g)+'">'+thumb+
         '<div class="lxad-meta"><b>'+esc(g.title)+(g.hidden?' · مخفية':'')+'</b>'+
         '<small>'+esc(g.platform||'')+'</small>'+
         '<small>'+eds+' إصدار · <span class="lxad-price">من '+minPrice(g)+' ج</span></small></div>'+
@@ -1797,7 +1810,8 @@ initStoreProFeatures();renderPlus();renderCart();
     var row=btn.closest('.lxad-item'); if(!row) return;
     var id=row.getAttribute('data-id');
     var games=D().games||[];
-    var g=games.filter(function(x){return x.id===id;})[0];
+    var g=games.filter(function(x){return x.id&&x.id===id;})[0];
+    if(!g){ var idx=Number(row.getAttribute('data-idx')); if(idx>=0&&games[idx]) g=games[idx]; }
     if(!g) return;
     var act=btn.getAttribute('data-act');
     if(act==='edit'){ openEditor(g); return; }
@@ -1830,7 +1844,7 @@ initStoreProFeatures();renderPlus();renderCart();
   function openEditor(g){
     editingId = g ? g.id : null;
     $('lxadEdTitle').textContent = g ? 'تعديل اللعبة' : 'لعبة جديدة';
-    $('lxadEdSub').textContent = g ? esc(g.title) : 'اكتب البيانات واضغط حفظ';
+    $('lxadEdSub').textContent = g ? (g.title||'') : 'اكتب البيانات واضغط حفظ';
     $('lxadEdName').value = g ? (g.title||'') : '';
     $('lxadEdPlatform').value = g ? (g.platform||'PS5 • Primary / Secondary') : 'PS5 • Primary / Secondary';
     $('lxadEdDesc').value = g ? (g.desc||'') : '';

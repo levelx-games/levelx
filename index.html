@@ -489,6 +489,30 @@ button{filter:none}
 }
 @media(max-width:600px){#products.grid .cover{aspect-ratio:2/3!important}}
 </style>
+<style id="lx-games-search-faq">
+.lx-games-search{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin:0 0 4px}
+.lx-games-search input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid #2b3a52;background:#0b1220;color:#fff;font-size:15px;padding:0 14px;outline:none;font-family:inherit}
+.lx-games-search input::placeholder{color:#7f8ea3}
+.lx-games-search input:focus{border-color:#d4af37;box-shadow:0 0 0 3px #d4af3322}
+.lx-games-search .lx-gs-clear{flex:none;height:46px;min-width:52px;border-radius:14px;border:1px solid #2b3a52;background:#141d2b;color:#e6edf7;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.lx-games-search .lx-gs-clear:active{background:#d4af37;color:#0a0a0a}
+#products.grid .lx-games-search{display:none}
+#products.grid.active .lx-games-search{display:flex}
+@media(max-width:600px){.lx-games-search{gap:6px;margin:0 0 2px}.lx-games-search input{height:44px;font-size:14px}.lx-games-search .lx-gs-clear{height:44px;min-width:46px}}
+#faq.site-section .lx-faq-wrap{max-width:760px;margin:18px auto 40px;padding:0 4px}
+#faq .lx-faq-title{font-size:24px;margin:0 0 6px}
+#faq .lx-faq-sub{color:#9fb0c6;margin:0 0 16px;font-size:13px;line-height:1.6}
+#faq details{background:#0b1220;border:1px solid #20314a;border-radius:14px;margin:0 0 10px;overflow:hidden}
+#faq details[open]{border-color:#d4af37}
+#faq summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:14px;line-height:1.5;list-style:none;position:relative;padding-left:38px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::before{content:"+";position:absolute;left:14px;top:13px;color:#d4af37;font-weight:900;font-size:17px}
+#faq details[open] summary::before{content:"–"}
+#faq .lx-faq-a{padding:0 16px 15px;color:#c6d2e2;font-size:13.5px;line-height:1.75}
+#faq .lx-faq-a a{color:#d4af37;font-weight:800;text-decoration:none}
+#faq .lx-faq-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:14px;background:#25d366;color:#06230f;font-weight:900;text-decoration:none;font-size:14px}
+@media(max-width:600px){#faq.site-section .lx-faq-wrap{margin:12px auto 30px}#faq .lx-faq-title{font-size:20px}#faq summary{font-size:13.5px;padding:13px 14px;padding-left:34px}#faq summary::before{left:12px;top:12px}#faq .lx-faq-a{font-size:13px;padding:0 14px 13px}}
+</style>
 </head>
 <body>
 <div id="voiceIntro" class="levelx-entrance lx-intro-new">
@@ -558,6 +582,7 @@ button{filter:none}
 <button class="lx-nav-item active" data-section="games" onclick="showSection('games')" type="button"><span class="lx-nav-icon">🎮</span><span class="lx-nav-copy"><b>الألعاب</b><small>PlayStation Games</small></span></button>
 <button class="lx-nav-item" data-section="plus" onclick="showSection('plus')" type="button"><span class="lx-nav-icon">✦</span><span class="lx-nav-copy"><b>اشتراكات بلس</b><small>PS Plus</small></span></button>
 <button class="lx-nav-item" data-section="luckywheel" onclick="showSection('luckywheel')" type="button"><span class="lx-nav-icon">🎡</span><span class="lx-nav-copy"><b>عجلة الحظ</b><small>جرّب حظك</small></span></button>
+<button class="lx-nav-item" data-section="faq" onclick="showSection('faq')" type="button"><span class="lx-nav-icon">❓</span><span class="lx-nav-copy"><b>أسئلة شائعة</b><small>FAQ</small></span></button>
 <button class="lx-nav-item" data-section="contact" onclick="showSection('contact')" type="button"><span class="lx-nav-icon">💬</span><span class="lx-nav-copy"><b>تواصل معنا</b><small>الطلبات والدعم</small></span></button>
 </div></nav>
 <main>
@@ -600,6 +625,19 @@ button{filter:none}
 
   
 
+<section id="faq" class="site-section" data-section="faq">
+  <div class="lx-faq-wrap">
+    <h2 class="lx-faq-title">أسئلة شائعة</h2>
+    <p class="lx-faq-sub">أكتر حاجات بتتسأل قبل الطلب. لو سؤالك مش هنا، كلّمنا على واتساب.</p>
+    <details open><summary>إزاي أطلب لعبة أو اشتراك؟</summary><div class="lx-faq-a">من تاب <b>الألعاب</b> اختار اللعبة، أو من <b>اشتراكات بلس</b> اختار الاشتراك. دوس <b>التفاصيل</b> تشوف النسخ والأسعار، بعدها <b>أضف للسلة</b>، وفي الآخر <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي وبنرد عليك نأكد الطلب.</div></details>
+    <details><summary>إزاي التفعيل بيشتغل؟</summary><div class="lx-faq-a">بعد ما نتأكد من الطلب على واتساب بنبعتلك التفعيل، وبنمشي معاك خطوة بخطوة لحد ما اللعبة تشتغل على جهازك.</div></details>
+    <details><summary>التفعيل بياخد وقت قد إيه؟</summary><div class="lx-faq-a">عادةً خلال <b>35 دقيقة</b> من تأكيد الطلب على واتساب.</div></details>
+    <details><summary>لو اللعبة مشتغلتش عندي أعمل إيه؟</summary><div class="lx-faq-a">كلّمنا على واتساب على <a href="https://wa.me/201285549170">01285549170</a> وقولنا إيه اللي حصل بالظبط. بنحاول نحل المشكلة معاك، ولو مش اتحلت بنستبدلك اللعبة.</div></details>
+    <details><summary>الأسعار بتظهر إزاي؟</summary><div class="lx-faq-a">كل الأسعار بالجنيه المصري، وتقدر تغيّر العملة من فوق لو عايز تشوف السعر بعملة تانية. الإجمالي بيظهر في السلة وفي رسالة واتساب قبل ما تبعت الطلب.</div></details>
+    <details><summary>إزاي أتواصل معاكم؟</summary><div class="lx-faq-a">واتساب <a href="https://wa.me/201285549170">01285549170</a>، ده رقم الطلبات والدعم. بنرد على أي سؤال قبل الشراء وبعدها.</div></details>
+    <a class="lx-faq-cta" href="https://wa.me/201285549170?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D9%84%D8%B9%D8%A8%D8%A9%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A">💬 اسأل على واتساب</a>
+  </div>
+</section>
 <section id="contact" class="whatsapp-contact-section site-section" data-section="contact">
   <div class="whatsapp-contact-head">
     <h2>💬 اطلب وتواصل معنا</h2>
@@ -951,7 +989,7 @@ function setStoreFilter(filter){
   else { window.lxFilter.edition=f.toLowerCase(); window.lxFilter.platform='all'; }
   if(window.lxApplyFilters) window.lxApplyFilters();
 }
-function initStoreProFeatures(){const ratingMap={"Marvel’s Spider-Man 2":[4.9,128],"Red Dead Redemption 2":[4.9,214],"Grand Theft Auto V GTA 5":[4.8,176],"Assassin's Creed Mirage Deluxe Edition":[4.7,94],"Ghost of Tsushima DIRECTOR’S CUT":[4.9,151],"God of War Ragnarök":[4.9,189],"WWE 2K26":[4.6,67],"A Way Out":[4.8,83],"Devil May Cry 5 Deluxe Edition":[4.8,72],"Metro Saga Bundle":[4.7,54],"Uncharted 4 + The Lost Legacy":[4.9,111]};const badgeMap={"Red Dead Redemption 2":"🔥 الأكثر مبيعًا","Marvel’s Spider-Man 2":"⭐ مميز","Ghost of Tsushima DIRECTOR’S CUT":"🔥 الأكثر طلبًا","God of War Ragnarök":"⭐ مميز","Uncharted 4 + The Lost Legacy":"🎁 Bundle"};document.querySelectorAll('#products .card').forEach(card=>{if(card.dataset.lxEnh==='1')return;card.dataset.lxEnh='1';const name=card.querySelector('h3')?.textContent.trim()||'';if(badgeMap[name]){const badge=document.createElement('div');badge.className='store-badge';badge.textContent=badgeMap[name];card.appendChild(badge)}const r=ratingMap[name]||[4.7,40];const rating=document.createElement('div');rating.className='store-rating';rating.innerHTML='<span class="stars">★★★★★</span><span>'+r[0]+'</span><small>('+r[1]+' تقييم)</small>';const info=card.querySelector('.info');const h3=info?.querySelector('h3');if(h3&&info)h3.insertAdjacentElement('afterend',rating)});document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(btn=>{btn.onclick=function(e){e.preventDefault();setStoreFilter(this.getAttribute('data-filter')||'all');};}); filterCards();}
+function initStoreProFeatures(){const badgeMap={"Red Dead Redemption 2":"🔥 الأكثر مبيعًا","Marvel’s Spider-Man 2":"⭐ مميز","Ghost of Tsushima DIRECTOR’S CUT":"🔥 الأكثر طلبًا","God of War Ragnarök":"⭐ مميز","Uncharted 4 + The Lost Legacy":"🎁 Bundle"};document.querySelectorAll('#products .card').forEach(card=>{if(card.dataset.lxEnh==='1')return;card.dataset.lxEnh='1';const name=card.querySelector('h3')?.textContent.trim()||'';if(badgeMap[name]){const badge=document.createElement('div');badge.className='store-badge';badge.textContent=badgeMap[name];card.appendChild(badge)}});document.querySelectorAll('#storeFilterBar .store-filter-btn').forEach(btn=>{btn.onclick=function(e){e.preventDefault();setStoreFilter(this.getAttribute('data-filter')||'all');};}); filterCards();}
 initStoreProFeatures();renderPlus();renderCart();
 
 // LEVEL X filter fallback: one delegated handler for mouse + touch/click.
@@ -2388,6 +2426,45 @@ initStoreProFeatures();renderPlus();renderCart();
 #voiceIntro .lx-intro-loading strong{font-size:24px!important;color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.55)}
 #voiceIntro .lx-intro-loading span{color:#e8e8e8!important}
 </style>
+<script id="lx-games-search-script">
+(function(){
+  function setQ(v){
+    var q=String(v==null?'':v);
+    if(!window.lxFilter) window.lxFilter={platform:'all',edition:'all',q:''};
+    window.lxFilter.q=q.trim().toLowerCase();
+    var a=document.getElementById('search'), b=document.getElementById('gamesSearch');
+    if(a && a!==document.activeElement) a.value=q;
+    if(b && b!==document.activeElement) b.value=q;
+    if(window.lxApplyFilters) window.lxApplyFilters();
+  }
+  function resetChips(){
+    if(!window.lxFilter) return;
+    window.lxFilter.platform='all'; window.lxFilter.edition='all';
+    if(window.lxApplyFilters) window.lxApplyFilters();
+  }
+  function mount(){
+    var grid=document.getElementById('products');
+    if(!grid || grid.querySelector('.lx-games-search')) return;
+    var wrap=document.createElement('div');
+    wrap.className='lx-games-search';
+    wrap.innerHTML='<input id="gamesSearch" type="search" inputmode="search" autocomplete="off" placeholder="اكتب اسم اللعبة..." aria-label="ابحث في الألعاب"><button type="button" class="lx-gs-clear" aria-label="مسح البحث">✕</button>';
+    grid.insertBefore(wrap, grid.firstChild);
+    var inp=wrap.querySelector('input'), btn=wrap.querySelector('.lx-gs-clear');
+    inp.addEventListener('input', function(){ setQ(inp.value); });
+    btn.addEventListener('click', function(){ setQ(''); resetChips(); });
+    var hero=document.getElementById('search');
+    if(hero && !hero.dataset.lxSynced){ hero.dataset.lxSynced='1'; hero.addEventListener('input', function(){ setQ(hero.value); }); }
+  }
+  window.lxSetSearch=setQ;
+  function boot(){
+    mount();
+    var grid=document.getElementById('products');
+    if(grid && window.MutationObserver){ new MutationObserver(function(){ mount(); }).observe(grid,{childList:true}); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load', mount);
+})();
+</script>
 </body>
 </html>
 

@@ -2207,7 +2207,7 @@ initStoreProFeatures();renderPlus();renderCart();
   function trailerIdFor(title){
     var t=String(title||'').trim();
     if(TRAILERS[t]) return TRAILERS[t];
-    var norm=function(s){ return String(s).toLowerCase().replace(/[\u2018\u2019']/g,"'").replace(/\s+/g,' ').trim(); };
+    var norm=function(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019']/g,"'").replace(/\s+/g,' ').trim(); };
     var n=norm(t), k;
     for(k in TRAILERS){ if(norm(k)===n) return TRAILERS[k]; }
     for(var i=0;i<TRAILER_ALIASES.length;i++){ if(TRAILER_ALIASES[i].re.test(t)) return TRAILER_ALIASES[i].id; }

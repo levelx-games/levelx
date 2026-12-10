@@ -139,19 +139,34 @@ a{color:inherit}
   border-radius:999px;padding:7px 11px}
 
 /* ---------- plus ---------- */
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
-.plan .top{display:flex;gap:11px;align-items:center;padding:12px}
-.plan .top img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#0a0d12;border:1px solid var(--line)}
-.plan .top h3{margin:0;font-size:14px}
-.plan .top p{margin:3px 0 0;font-size:10.5px;color:var(--mut2);font-weight:800}
-.plan table{width:100%;border-collapse:collapse}
-.plan td{padding:9px 12px;font-size:12px;border-top:1px solid var(--line)}
-.plan td:first-child{color:#dfe5ec;font-weight:800}
-.plan td.k{font-size:10px;color:var(--mut2);font-weight:900;text-align:center;width:74px}
-.plan td.p{text-align:left;font-weight:900;font-size:13px;white-space:nowrap}
-.plan td.p small{font-size:9px;color:var(--mut2);font-weight:800;margin-right:2px}
-.plan .foot{padding:10px 12px 12px}
-.plan .foot .btn{min-height:42px;font-size:12.5px}
+/* ---------- plus ---------- */
+.dursel{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.dursel::-webkit-scrollbar{display:none}
+.dursel button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:#cfd7e2;
+  border-radius:999px;padding:8px 13px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.dursel button.on{background:linear-gradient(180deg,#ffffff,#c6ced8);color:#080a0e;border-color:transparent}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.tier-h{display:flex;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
+.tier-h img{width:44px;height:44px;border-radius:11px;object-fit:cover;background:#0a0d12;border:1px solid var(--line)}
+.tier-h .tt{min-width:0}
+.tier-h h3{margin:0;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier-h p{margin:3px 0 0;font-size:10.5px;line-height:1.55;color:#b9c2cd;font-weight:800}
+.tier .rows{display:grid}
+.row{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;
+  gap:10px;padding:7px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.hit{background:rgba(255,255,255,.07)}
+.row .rl{display:flex;align-items:baseline;gap:6px;min-width:0}
+.row .rl b{font-size:12.5px;font-weight:900;color:#eef2f7;white-space:nowrap}
+.row .rl i{font-style:normal;font-size:9px;font-weight:900;color:var(--mut2);letter-spacing:.3px}
+.row .rp{display:flex;align-items:baseline;gap:7px;min-width:0}
+.row .rp b{font-size:14px;font-weight:900;white-space:nowrap}
+.row .rp b small{font-size:9px;font-weight:800;color:var(--mut2);margin-inline-start:2px}
+.row .rp span{font-size:9.5px;font-weight:900;color:var(--mut2);white-space:nowrap}
+.row .ord{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:0 13px;
+  border-radius:10px;font-size:11.5px;font-weight:900;text-decoration:none;
+  background:linear-gradient(180deg,#ffffff,#c6ced8);color:#080a0e;white-space:nowrap}
+.plus-foot{margin:2px 2px 0;font-size:10px;line-height:1.7;color:var(--mut2);font-weight:800}
 
 /* ---------- faq ---------- */
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);margin-bottom:8px;overflow:hidden}
@@ -314,7 +329,9 @@ a{color:inherit}
 <section class="page" id="p-plus">
   <div class="wrap">
     <div class="sec-h"><h2>اشتراكات PlayStation Plus</h2><span></span></div>
+    <div class="dursel" id="dursel"></div>
     <div id="plans"></div>
+    <p class="plus-foot">البث السحابي في Premium متاح حسب المنطقة واللعبة، وكل الأسعار بالجنيه المصري.</p>
     <div class="pay">
       <span>⚡ تفعيل في ٣٥ دقيقة</span><span>🛡️ ضمان التفعيل</span><span>💬 دعم واتساب</span>
     </div>
@@ -491,12 +508,53 @@ function syncCart(){
   $('#sendWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 
+const TIER_WHAT={
+  'Essential':'لعب أونلاين · ألعاب شهرية · خصومات · تخزين سحابي 100 جيجا',
+  'Extra':'كل حاجة في Essential + كتالوج مئات ألعاب PS4 وPS5',
+  'Premium':'كل حاجة في Extra + الكلاسيكيات + تجارب ألعاب + بث سحابي'
+};
+function tierOf(t){return String(t).split(/[–—-]/).pop().trim();}
+function monthsOf(s){
+  s=String(s);
+  if(/سنة/.test(s))return 12;
+  const m=s.match(/(\d+)\s*شهور/);if(m)return +m[1];
+  if(/شهر/.test(s)&&!/أقل/.test(s))return 1;
+  return 0;
+}
+function plusDurations(){
+  const out=[];
+  DATA.plus.forEach(p=>(p.rows||[]).forEach(r=>{if(out.indexOf(r.size)<0)out.push(r.size);}));
+  return out;
+}
+function shortDur(s){return String(s).replace(/\s*\(.*\)\s*/,'');}
 function renderPlus(){
-  $('#plans').innerHTML=DATA.plus.map((p,pi)=>{
-    const rows=p.rows.map(r=>'<tr><td>'+esc(r.size)+'</td><td class="k">'+esc(r.kind)+'</td><td class="p"><small>ج.م</small>'+fmt(r.price)+'</td></tr>').join('');
-    return '<div class="plan"><div class="top"><img src="'+cover(p.img)+'" alt=""><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.note||'')+'</p></div></div>'
-      +'<table>'+rows+'</table>'
-      +'<div class="foot"><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('أهلا LEVEL X 👋 عايز أستفسر عن '+p.title)+'">💬 اطلب '+esc(p.title)+'</a></div></div>';
+  const sel=$('#dursel');
+  if(sel&&!sel.dataset.built){
+    sel.innerHTML=plusDurations().map((d,i)=>'<button type="button" data-dur="'+esc(d)+'"'+(i===0?' class="on"':'')+'>'+esc(shortDur(d))+'</button>').join('');
+    sel.dataset.built='1';
+    sel.addEventListener('click',e=>{
+      const b=e.target.closest('button[data-dur]');if(!b)return;
+      $$('#dursel button').forEach(x=>x.classList.toggle('on',x===b));
+      const rows=$$('#plans .row[data-dur="'+b.dataset.dur+'"]');
+      if(rows[0])window.scrollTo({top:rows[0].getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});
+      rows.forEach(r=>r.classList.add('hit'));
+      setTimeout(()=>rows.forEach(r=>r.classList.remove('hit')),1900);
+    });
+  }
+  $('#plans').innerHTML=DATA.plus.map(p=>{
+    const what=TIER_WHAT[tierOf(p.title)]||'';
+    const rows=(p.rows||[]).map(r=>{
+      const mo=monthsOf(r.size);
+      const pm=mo>1?'≈ '+fmt(Math.round(r.price/mo))+' ج.م/شهر':'';
+      const msg='أهلا LEVEL X 👋\nعايز أطلب '+p.title+'\nالمدة: '+r.size+'\nالنوع: '+r.kind+'\nالسعر: '+money(r.price);
+      return '<div class="row" data-dur="'+esc(r.size)+'">'
+        +'<div class="rl"><b>'+esc(shortDur(r.size))+'</b><i>'+esc(r.kind)+'</i></div>'
+        +'<div class="rp"><b>'+fmt(r.price)+'<small>ج.م</small></b>'+(pm?'<span>'+pm+'</span>':'')+'</div>'
+        +'<a class="ord" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">اطلب</a>'
+        +'</div>';
+    }).join('');
+    return '<div class="tier"><div class="tier-h"><img src="'+cover(p.img)+'" alt=""><div class="tt"><h3>'+esc(p.title)+'</h3><p>'+esc(what)+'</p></div></div>'
+      +'<div class="rows">'+rows+'</div></div>';
   }).join('');
 }
 

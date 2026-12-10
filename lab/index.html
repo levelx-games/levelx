@@ -262,7 +262,7 @@ a{color:inherit}
           <a class="btn solid" id="heroWa" href="#" target="_blank" rel="noopener">💬 اطلب على واتساب</a>
         </div>
         <div class="row2">
-          <a class="btn ghost" href="#games">🎮 تصفح الألعاب</a>
+          <a class="btn ghost" href="#games" data-scroll="grid">🎮 تصفح الألعاب</a>
           <a class="btn ghost" href="#plus">✦ اشتراكات بلس</a>
         </div>
         <div class="chips">
@@ -510,6 +510,8 @@ document.addEventListener('click',e=>{
   const t=e.target;
   const tab=t.closest&&t.closest('.tabs button');
   if(tab){go(tab.dataset.go);return;}
+  const sc=t.closest&&t.closest('[data-scroll]');
+  if(sc){e.preventDefault();const g=document.getElementById(sc.dataset.scroll);if(g)window.scrollTo({top:g.getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});return;}
   if(t.closest&&t.closest('[data-close]')){closeAll();return;}
   const op=t.closest&&t.closest('[data-open]');
   if(op){openSheet(+op.dataset.open);return;}

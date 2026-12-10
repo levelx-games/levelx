@@ -2195,14 +2195,32 @@ initStoreProFeatures();renderPlus();renderCart();
   'use strict';
   var WA='201285549170';
   var SITE='https://levelx-games.github.io/levelx/';
-  /* game title -> YouTube id of the official trailer (checked against YouTube oEmbed) */
+  /* game title -> YouTube id of the official trailer on the publisher's own channel */
   var TRAILERS={
-    'Grand Theft Auto V GTA 5':'hvoD7ehZPcM',
+    'Marvel’s Spider-Man 2':'9fVYKsEmuRo',
     'Red Dead Redemption 2':'gmA6MrX81z4',
+    'Grand Theft Auto V GTA 5':'hvoD7ehZPcM',
+    'Assassin\'s Creed Mirage Deluxe Edition':'IRNOoOYVn80',
+    'Ghost of Tsushima DIRECTOR’S CUT':'sc4_dXjkCl8',
     'God of War Ragnarök':'g1wr0DfV73E',
-    'Ghost of Yotei':'sLcksHR30UA'
+    'WWE 2K26':'89e7yn7h1NU',
+    'A Way Out':'VWvRa4D98Zg',
+    'Devil May Cry 5 Deluxe Edition':'S2guyTSj3xQ',
+    'Metro Saga Bundle':'hAuj2ExAMcw',
+    'Uncharted 4 + The Lost Legacy':'hh5HV4iic1Y',
+    'Crash + N. Sane Trilogy + Bandicoot Bundle':'r5yAjgP2vnM',
+    'The Last of Us Part I Remake':'HGF_rWN4cws',
+    'The Last of Us Part II':'eOiUtRF8k28',
+    'Ghost of Yōtei':'sLcksHR30UA',
+    'Call of Duty: Modern Warfare 4':'jLbst85USN8',
+    'Phantom Blade Zero':'Q89X4nOzxGw',
+    'Naruto x Boruto Ultimate Ninja Storm Connections':'Gw5nQaSF0CI',
+    'Overcooked! All You Can Eat':'PPEQLVSDDpc',
+    'The Crew Motorfest':'kpVfIqxsE24',
+    'God of War: Laufey':'uZWLg7E7Td8',
+    'Silent Hill f':'he3y06o6JX8'
   };
-  /* trailers for games that are not in the catalogue yet, matched on the title */
+  /* trailer for a game that is not in the catalogue yet, matched on the title */
   var TRAILER_ALIASES=[{re:/fc\s*27/i,id:'zEcmpr1Ssr8'}];
   function trailerIdFor(title){
     var t=String(title||'').trim();
@@ -2230,6 +2248,11 @@ initStoreProFeatures();renderPlus();renderCart();
   +'.lx-trailer{margin:10px 0;border-radius:14px;overflow:hidden;background:#0a0f18;border:1px solid #1e2b3d}'
   +'.lx-trailer iframe{display:block;width:100%;aspect-ratio:16/9;border:0}'
   +'.lx-trailer a{display:block;text-align:center;padding:12px;color:#cfe0f2;text-decoration:none;font-size:13px;font-weight:700}'
+  +'.lx-plus-video{max-width:1100px;margin:4px auto 16px;padding:0 14px}'
+  +'.lx-video-poster{position:relative;display:block;width:100%;padding:0;border:1px solid #1e2b3d;border-radius:14px;overflow:hidden;background:#0a0f18;cursor:pointer}'
+  +'.lx-video-poster img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9}'
+  +'.lx-video-play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 2px 18px #000}'
+  +'.lx-video-cap{position:absolute;left:0;right:0;bottom:0;padding:9px;background:linear-gradient(transparent,#000c);color:#fff;font-size:13px;font-weight:800;text-align:center}'
   +'.lx-install{position:fixed;left:12px;bottom:12px;z-index:9998;background:#e8eef7;color:#05070d;border:0;border-radius:999px;padding:11px 16px;font:800 13px system-ui;box-shadow:0 6px 24px rgba(0,0,0,.45)}';
 
   function style(){ if(document.getElementById('lxFeatCss')) return; var s=document.createElement('style'); s.id='lxFeatCss'; s.textContent=CSS; document.head.appendChild(s); }
@@ -2320,7 +2343,25 @@ initStoreProFeatures();renderPlus();renderCart();
     }
   }
 
-  function all(){ howto(); share(); }
+  /* 5 - official PlayStation Plus explainer video */
+  var PLUS_VIDEO='5StHEUsIV3Q';
+  function plusVideo(){
+    var sec=document.querySelector('section[data-section="plus"]');
+    if(!sec||document.getElementById('lxPlusVideo')) return;
+    var wrap=document.createElement('div');
+    wrap.id='lxPlusVideo'; wrap.className='lx-plus-video';
+    wrap.innerHTML='<button type="button" class="lx-video-poster" aria-label="شوف فيديو شرح PlayStation Plus">'
+      +'<img src="https://i.ytimg.com/vi/'+PLUS_VIDEO+'/hqdefault.jpg" alt="PlayStation Plus" loading="lazy">'
+      +'<span class="lx-video-play">\u25b6</span>'
+      +'<span class="lx-video-cap">شوف اشتراك بلس بيشتغل إزاي</span></button>';
+    wrap.querySelector('button').onclick=function(){
+      wrap.innerHTML='<div class="lx-trailer"><iframe src="https://www.youtube.com/embed/'+PLUS_VIDEO+'?rel=0&autoplay=1" title="PlayStation Plus" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    };
+    var list=document.getElementById('plusList');
+    if(list&&list.parentNode) list.parentNode.insertBefore(wrap,list); else sec.appendChild(wrap);
+  }
+
+  function all(){ howto(); share(); plusVideo(); }
   function boot(){
     style(); pwa(); all();
     document.addEventListener('click',function(e){

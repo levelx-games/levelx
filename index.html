@@ -605,8 +605,8 @@ button{filter:none}
   <div class="lx-search-title">🔎 دور على لعبتك بسرعة</div>
   <input class="search" id="search" placeholder="اكتب اسم اللعبة أو الاشتراك..." oninput="filterCards()">
   <div id="searchResultCount" class="search-result-count" aria-live="polite"></div>
-<div class="lx-tab" data-lx-tab="luckywheel">
 </div>
+<div class="lx-tab" data-lx-tab="luckywheel">
 <section class="site-section lucky-wheel-section" data-section="luckywheel" id="luckywheel">
   <div class="lucky-head">
     <button type="button" class="lucky-back" onclick="showSection('games')">↩ رجوع للموقع</button>
@@ -996,7 +996,11 @@ function showSection(which,opts){
  document.querySelectorAll('.lx-nav-item').forEach(function(t){t.classList.toggle('active',t.dataset.section===which);});
  document.body.setAttribute('data-lx-tab',which);
  var wrap=document.querySelector('main > .lx-tab.lx-on');
- if(wrap&&!opts.noScroll){var top=wrap.getBoundingClientRect().top+window.pageYOffset-lxNavOffset();if(top<0)top=0;window.scrollTo(0,top);}
+ if(wrap&&!opts.noScroll){
+   var top=wrap.getBoundingClientRect().top+window.pageYOffset-lxNavOffset();
+   if(top<80)top=0;
+   window.scrollTo(0,top);
+ }
  if(!opts.noHash&&location.hash!=='#'+which){try{history.pushState({lxTab:which},'','#'+which);}catch(e){location.hash=which;}}
 }
 window.addEventListener('hashchange',function(){showSection((location.hash||'').replace('#','')||'games',{noHash:true});});

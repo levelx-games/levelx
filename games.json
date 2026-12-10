@@ -420,7 +420,7 @@
   },
   {
    "title": "God of War: Laufey",
-   "platform": "PS5 • Pre-order • Primary / Secondary",
+   "platform": "PS5 • Primary / Secondary",
    "cover": "covers/a2a177f334.jpg",
    "editions": [
     {
@@ -505,7 +505,7 @@
    "desc": ""
   },
   {
-   "title": "Grand Theft Auto VI (GTA 6) — PS5 Pre-order",
+   "title": "Grand Theft Auto VI (GTA 6)",
    "platform": "PS5 • Primary / Secondary / Full",
    "cover": "covers/3c3c33c2b7.jpg",
    "editions": [
@@ -527,7 +527,7 @@
    "desc": ""
   },
   {
-   "title": "Grand Theft Auto VI Ultimate Edition — PS5 Pre-order",
+   "title": "Grand Theft Auto VI Ultimate Edition",
    "platform": "PS5 • Primary / Secondary / Full • Ultimate Edition",
    "cover": "covers/6db888d36d.jpg",
    "editions": [
@@ -663,5 +663,5 @@
   }
  ],
  "plusVersion": 2,
- "updated_at": 1796868592059
+ "updated_at": 1796868904899
 }

@@ -4,7 +4,7 @@
   {
    "title": "Marvel’s Spider-Man 2",
    "platform": "PS5 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2651280/library_600x900.jpg",
+   "cover": "covers/1123bcb175.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -22,7 +22,7 @@
   {
    "title": "Red Dead Redemption 2",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
+   "cover": "covers/a1b460b47c.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -44,7 +44,7 @@
   {
    "title": "Grand Theft Auto V GTA 5",
    "platform": "PS5 / PS4 • Primary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/271590/library_600x900.jpg",
+   "cover": "covers/4c6859d7d9.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -62,7 +62,7 @@
   {
    "title": "Assassin's Creed Mirage Deluxe Edition",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://cdn.mobygames.com/covers/19435510-assassins-creed-mirage-deluxe-edition-playstation-4-front-cover.png",
+   "cover": "covers/8c9785d083.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -84,7 +84,7 @@
   {
    "title": "Ghost of Tsushima DIRECTOR’S CUT",
    "platform": "PS5 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2215430/library_600x900.jpg",
+   "cover": "covers/a6f8bca942.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -102,7 +102,7 @@
   {
    "title": "God of War Ragnarök",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+   "cover": "covers/c72980ea69.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -124,7 +124,7 @@
   {
    "title": "WWE 2K26",
    "platform": "PS5 • Secondary",
-   "cover": "https://media.gamestop.com/i/gamestop/20032440-f4095b2b?fmt=auto&h=768&w=768",
+   "cover": "covers/0cb8052d88.jpg",
    "editions": [
     {
      "label": "Secondary",
@@ -138,7 +138,7 @@
   {
    "title": "A Way Out",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1222700/library_600x900.jpg",
+   "cover": "covers/f2091e8a56.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -160,7 +160,7 @@
   {
    "title": "Devil May Cry 5 Deluxe Edition",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "covers/7fdbd87fb1.jpg",
+   "cover": "covers/dd5909a3c9.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -182,7 +182,7 @@
   {
    "title": "Metro Saga Bundle",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "covers/793d0738ec.jpg",
+   "cover": "covers/7ba9101133.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -204,7 +204,7 @@
   {
    "title": "Uncharted 4 + The Lost Legacy",
    "platform": "🎮 لعبتين • PS5 / PS4 • Primary / Secondary",
-   "cover": "covers/d9bdb1d12f.jpg",
+   "cover": "covers/d2f0cf18bf.jpg",
    "editions": [
     {
      "label": "PS4 Primary",
@@ -226,7 +226,7 @@
   {
    "title": "Crash + N. Sane Trilogy + Bandicoot Bundle",
    "platform": "3 ألعاب كاملة • PS4 / PS5 • Primary / Secondary",
-   "cover": "covers/657c3ec3db.jpg",
+   "cover": "covers/eb104bd5df.jpg",
    "editions": [
     {
      "label": "Primary PS4",
@@ -248,7 +248,7 @@
   {
    "title": "The Last of Us Part I Remake",
    "platform": "PS5 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1888930/library_600x900.jpg",
+   "cover": "covers/2a34cff11c.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -266,7 +266,7 @@
   {
    "title": "The Last of Us Part II",
    "platform": "PS4 / PS5 • Primary / Secondary",
-   "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
+   "cover": "covers/aedb8a392c.jpg",
    "editions": [
     {
      "label": "Primary PS4",
@@ -288,7 +288,7 @@
   {
    "title": "Ghost of Yōtei",
    "platform": "PS5 • Primary / Secondary / Full",
-   "cover": "https://cdn.mobygames.com/covers/21510778-ghost-of-yotei-playstation-5-front-cover.jpg",
+   "cover": "covers/0b6e0065bc.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -313,7 +313,7 @@
   {
    "title": "Call of Duty: Modern Warfare 4",
    "platform": "PS5 • Primary / Secondary / Full",
-   "cover": "https://gamefaqs.gamespot.com/a/box/8/9/0/1240890_front.jpg",
+   "cover": "covers/9558c16fc8.jpg",
    "editions": [
     {
      "label": "Primary",
@@ -335,7 +335,7 @@
   {
    "title": "Phantom Blade Zero",
    "platform": "PS5 • Primary / Secondary",
-   "cover": "covers/487847e1f7.jpg",
+   "cover": "covers/df1e5697d3.jpg",
    "editions": [
     {
      "label": "Primary",
@@ -355,7 +355,7 @@
   {
    "title": "Naruto x Boruto Ultimate Ninja Storm Connections",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://images.ctfassets.net/hnoi7ctzfs57/Jyh7MdviHFgAl1NDFY0Qd/44f1aca1b5b22f05f78122340ea28007/NSC_-_Portrait_Keyart.png",
+   "cover": "covers/3aa901e130.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -377,7 +377,7 @@
   {
    "title": "Overcooked! All You Can Eat",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://data.cyclowiki.org/images/0/04/Overcooked.jpg",
+   "cover": "covers/d93c7e1f38.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -399,7 +399,7 @@
   {
    "title": "The Crew Motorfest",
    "platform": "PS5 / PS4 • Primary / Secondary",
-   "cover": "https://cdn.neoldu.com.tr/other/the-crew-motorfest.webp",
+   "cover": "covers/3426da4764.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -421,7 +421,7 @@
   {
    "title": "God of War: Laufey",
    "platform": "PS5 • Pre-order • Primary / Secondary",
-   "cover": "https://games.gg/cdn-cgi/image/width%3D1920%2Cquality%3D75%2Cformat%3Dauto%2Cfit%3Dscale-down%2Cmetadata%3Dnone%2Conerror%3Dredirect/https%3A/assets.games.gg/god_of_war_laufey_2027_launch_hero_6e697ab32b.webp",
+   "cover": "covers/a2a177f334.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -439,7 +439,7 @@
   {
    "title": "Silent Hill f",
    "platform": "PS5 • Primary / Secondary",
-   "cover": "https://www.keycense.com/_next/image?q=60&url=https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fkeycense.appspot.com%2Fo%2Fproducts%252F68d3f4de01fbda9f6b235de9.jpg%3Falt%3Dmedia%26token%3D7132a7eb-6dad-4052-a4da-f9559462594b&w=3840",
+   "cover": "covers/c33494a5a8.jpg",
    "editions": [
     {
      "label": "Primary PS5",
@@ -457,7 +457,7 @@
   {
    "title": "EA SPORTS FC 27 — Standard",
    "platform": "PS4 / PS5 • Primary / Secondary",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2321/c7c534e1e9b24ccf7ff11c429948f31494ccce402b452647.png",
+   "cover": "covers/1b9cc14bbe.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -473,15 +473,13 @@
     }
    ],
    "badge": "",
-   "notes": [
-    "📅 تاريخ الإصدار: 25-9-2026"
-   ],
+   "notes": [],
    "desc": ""
   },
   {
    "title": "EA SPORTS FC 27 — Ultimate",
    "platform": "PS4 / PS5 • Primary / Secondary • Ultimate Edition",
-   "cover": "https://cvzgwfzxyhegzmej.public.blob.vercel-storage.com/articles/1784903675325-Screenshot-2026-07-24-213429-90W27F3VcTpYkLPYFutyURWnmdR6W0.png",
+   "cover": "covers/173df5d89e.jpg",
    "editions": [
     {
      "label": "Ultimate Edition PS4 & PS5",
@@ -502,7 +500,6 @@
    ],
    "badge": "",
    "notes": [
-    "📅 تاريخ الإصدار: 18-9-2026",
     "جميع الجوائز تأتي للسكندري في النسخة الالتيميت والالتيميت بلص. البرايمري يحصل فقط على إيرلي أكسس أسبوع فقط."
    ],
    "desc": ""
@@ -510,7 +507,7 @@
   {
    "title": "Grand Theft Auto VI (GTA 6) — PS5 Pre-order",
    "platform": "PS5 • Primary / Secondary / Full",
-   "cover": "https://dam.elcorteingles.es/producto/por-001097581514110-00.jpg",
+   "cover": "covers/3c3c33c2b7.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -526,15 +523,13 @@
     }
    ],
    "badge": "🚨 PRE-ORDER",
-   "notes": [
-    "📅 موعد الإطلاق: 19-11-2026"
-   ],
+   "notes": [],
    "desc": ""
   },
   {
    "title": "Grand Theft Auto VI Ultimate Edition — PS5 Pre-order",
    "platform": "PS5 • Primary / Secondary / Full • Ultimate Edition",
-   "cover": "https://playpack.store/cdn/shop/files/gta6ultimate_42af86e1-c19e-41cb-8008-38465221d299.png?v=1782397492&width=533",
+   "cover": "covers/6db888d36d.jpg",
    "editions": [
     {
      "label": "PS5 Primary",
@@ -550,9 +545,7 @@
     }
    ],
    "badge": "🚨 PRE-ORDER",
-   "notes": [
-    "📅 موعد الإطلاق: 19-11-2026"
-   ],
+   "notes": [],
    "desc": ""
   }
  ],
@@ -670,5 +663,5 @@
   }
  ],
  "plusVersion": 2,
- "updated_at": 1796867237099
+ "updated_at": 1796868003450
 }

@@ -536,7 +536,7 @@ function renderPlus(){
       const b=e.target.closest('button[data-dur]');if(!b)return;
       $$('#dursel button').forEach(x=>x.classList.toggle('on',x===b));
       const rows=$$('#plans .row[data-dur="'+b.dataset.dur+'"]');
-      if(rows[0])window.scrollTo({top:rows[0].getBoundingClientRect().top+window.scrollY-104,behavior:'smooth'});
+      if(rows[0])window.scrollTo({top:rows[0].getBoundingClientRect().top+window.scrollY-124,behavior:'smooth'});
       rows.forEach(r=>r.classList.add('hit'));
       setTimeout(()=>rows.forEach(r=>r.classList.remove('hit')),1900);
     });

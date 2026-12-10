@@ -342,7 +342,7 @@ h2{letter-spacing:-.5px}.red,.price,.psplus-title,.ps-group h3,.ps-price,.lucky-
 @media(max-width:600px){.logo{width:50px;height:50px}.brand h1{font-size:16px}.top{font-size:12px}}
 </style>
 <style id="levelx-entrance-home-design">
-.lx-home-hero{position:relative;margin:26px 0 18px;padding:1px;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(0,217,255,.75),rgba(255,255,255,.18));box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 45px rgba(139,92,246,.10)}
+.lx-home-hero{overflow:hidden;position:relative;margin:26px 0 18px;padding:1px;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(0,217,255,.75),rgba(255,255,255,.18));box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 45px rgba(139,92,246,.10)}
 .lx-home-hero:before{content:"";position:absolute;inset:1px;border-radius:29px;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.14),transparent 42%),linear-gradient(145deg,#090b19,#060713 72%,#09111d)}
 .lx-home-inner,.lx-hero-inner{position:relative;z-index:2;text-align:center;padding:30px 20px 24px;min-height:0}
 .lx-hero-mini{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(103,232,249,.24);border-radius:999px;background:rgba(4,6,17,.72);color:#f3f4f6;font-size:10px;font-weight:900;letter-spacing:1.5px;box-shadow:inset 0 0 18px rgba(0,217,255,.05)}
@@ -522,6 +522,8 @@ button{filter:none}
 .lx-nav-copy b{font-size:10.5px!important;white-space:normal!important;line-height:1.15}
 .lx-nav-copy small{display:none!important}
 }
+.lx-pay-strip{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:center;background:#0b1220;border:1px solid #20314a;border-radius:14px;padding:10px 12px;margin:12px 0;font-size:12.5px;line-height:1.7;color:#c6d2e2;text-align:center}
+.lx-pay-strip b{color:#d4af37}
 .lx-tab{display:none}
 .lx-tab.lx-on{display:block}
 .site-section{scroll-margin-top:calc(var(--lx-hh,67px) + 76px)}
@@ -648,7 +650,7 @@ button{filter:none}
   <div class="lx-faq-wrap">
     <h2 class="lx-faq-title">أسئلة شائعة</h2>
     <p class="lx-faq-sub">أكتر حاجات بتتسأل قبل الطلب. لو سؤالك مش هنا، كلّمنا على واتساب.</p>
-    <details open><summary>إزاي أطلب لعبة أو اشتراك؟</summary><div class="lx-faq-a">من تاب <b>الألعاب</b> اختار اللعبة، أو من <b>اشتراكات بلس</b> اختار الاشتراك. دوس <b>التفاصيل</b> تشوف النسخ والأسعار، بعدها <b>أضف للسلة</b>، وفي الآخر <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي وبنرد عليك نأكد الطلب.</div></details>
+    <details open><summary>إزاي أطلب لعبة أو اشتراك؟</summary><div class="lx-faq-a">من تاب <b>الألعاب</b> اختار اللعبة، أو من <b>اشتراكات بلس</b> اختار الاشتراك. دوس <b>التفاصيل</b> تشوف النسخ والأسعار، بعدها <b>أضف للسلة</b>، وفي الآخر <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي وبنرد عليك نأكد الطلب. وبنستقبل الدفع بفودافون كاش أو انستا باي أو تحويل بنكي، وأكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div></details>
     <details><summary>إزاي التفعيل بيشتغل؟</summary><div class="lx-faq-a">بعد ما نتأكد من الطلب على واتساب بنبعتلك التفعيل، وبنمشي معاك خطوة بخطوة لحد ما اللعبة تشتغل على جهازك.</div></details>
     <details><summary>التفعيل بياخد وقت قد إيه؟</summary><div class="lx-faq-a">عادةً خلال <b>35 دقيقة</b> من تأكيد الطلب على واتساب.</div></details>
     <details><summary>لو اللعبة مشتغلتش عندي أعمل إيه؟</summary><div class="lx-faq-a">كلّمنا على واتساب على <a href="https://wa.me/201285549170">01285549170</a> وقولنا إيه اللي حصل بالظبط. بنحاول نحل المشكلة معاك، ولو مش اتحلت بنستبدلك اللعبة.</div></details>
@@ -690,7 +692,7 @@ button{filter:none}
     <p class="wa-note">ملاحظة: الموقع يوجّهك إلى واتساب لإتمام الطلب والتنسيق على الدفع والتفعيل.</p>
   </div>
   <div class="store-trust-grid"><div class="store-trust-card"><strong>🛡️ ضمان التفعيل</strong><span>مساعدة مباشرة لو حصلت مشكلة في خطوات التفعيل حسب نوع المنتج.</span></div><div class="store-trust-card"><strong>💬 دعم واتساب</strong><span>التواصل معك قبل وبعد الطلب لتأكيد التفاصيل وطريقة الاستلام.</span></div><div class="store-trust-card"><strong>🔐 بيانات واضحة</strong><span>تفاصيل Primary وSecondary والأسعار تظهر قبل إضافة أي منتج للسلة.</span></div></div>
-  <div class="store-faq"><details><summary>ما الفرق بين Primary وSecondary؟</summary><p>Primary يسمح باستخدام المحتوى من الحساب الشخصي بعد تفعيل الحساب بالطريقة الموضحة من المتجر، بينما Secondary يتطلب استخدام الحساب المقدم والاتصال بالإنترنت أثناء اللعب.</p></details><details><summary>كيف يتم تأكيد الطلب؟</summary><p>أضف المنتجات للسلة، راجع الكميات والإجمالي، ثم اضغط «إرسال ملخص الطلب على واتساب» للتواصل معنا وتأكيد الدفع والتفعيل.</p></details><details><summary>هل أقدر أطلب لعبة مش موجودة؟</summary><p>أيوه، استخدم خيار «لعبة مش موجودة؟» في واتساب وابعت اسم اللعبة.</p></details><details><summary>متى أستلم تفاصيل الطلب؟</summary><p>بعد تأكيد الطلب والدفع يتم التنسيق معك عبر واتساب على طريقة الاستلام والتفعيل المناسبة للمنتج.</p></details></div>
+  
 </section></div>
 
 
@@ -699,6 +701,7 @@ button{filter:none}
 <div class="lx-tab" data-lx-tab="games">
 <div class="store-filter-bar" id="storeFilterBar"><button class="store-filter-btn active" type="button" data-filter="all">🎮 الكل</button><button class="store-filter-btn" type="button" data-filter="PS5">PS5</button><button class="store-filter-btn" type="button" data-filter="PS4">PS4</button><button class="store-filter-btn" type="button" data-filter="Primary">Primary</button><button class="store-filter-btn" type="button" data-filter="Secondary">Secondary</button></div>
 <section class="lx-discovery" aria-label="اكتشف الألعاب"><div class="lx-discovery-head"><div><span class="lx-kicker">LEVEL X DISCOVERY</span><h2>اختار لعبتك بطريقتك</h2><p>فلتر الألعاب حسب الجهاز، رتّب الأسعار، وافتح التفاصيل قبل ما تطلب.</p></div><div class="lx-live"><i></i> تجربة تفاعلية</div></div><div class="lx-tools-row"><div class="lx-platform-filters" role="group" aria-label="فلترة حسب الجهاز"><button class="lx-filter active" data-platform="all">كل الألعاب</button><button class="lx-filter" data-platform="ps5">PS5</button><button class="lx-filter" data-platform="ps4">PS4</button></div><label class="lx-sort-wrap">ترتيب السعر <select id="lxSort"><option value="default">الترتيب الأصلي</option><option value="low">من الأقل للأعلى</option><option value="high">من الأعلى للأقل</option></select></label></div><div class="lx-discovery-foot"><span id="lxCount">جاري عرض الألعاب</span><span>اضغط «التفاصيل» لمراجعة النسخ والأسعار</span></div></section>
+<div class="lx-pay-strip">💳 الدفع: <b>فودافون كاش</b> • <b>انستا باي</b> • <b>تحويل بنكي</b> — أكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div>
 <section class="grid site-section active" id="products" data-section="games">
 </section>
 </div>
@@ -852,6 +855,7 @@ button{filter:none}
 <section id="plus" class="plus-section site-section" data-section="plus">
     <h2 class="psplus-title">☆ PlayStation Plus</h2>
     <p class="psplus-note">أسعار PS Plus — Primary و Secondary. التفعيل خلال 35 دقيقة.</p>
+    <div class="lx-pay-strip">💳 الدفع: <b>فودافون كاش</b> • <b>انستا باي</b> • <b>تحويل بنكي</b> — أكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div>
     <div id="plusList"></div>
   </section></div>
 

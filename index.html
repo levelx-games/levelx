@@ -1807,7 +1807,19 @@ initStoreProFeatures();renderPlus();renderCart();
     $('lxadEdTitle').textContent = g ? 'تعديل اللعبة' : 'لعبة جديدة';
     $('lxadEdSub').textContent = g ? (g.title||'') : 'اكتب البيانات واضغط حفظ';
     $('lxadEdName').value = g ? (g.title||'') : '';
-    $('lxadEdPlatform').value = g ? (g.platform||'PS5 • Primary / Secondary') : 'PS5 • Primary / Secondary';
+    /* keep a platform string the select does not list (bundle, pre-order, full account)
+       so saving an edit does not wipe it and drop the card out of the filters */
+    var platSel=$('lxadEdPlatform');
+    var platVal=g ? (g.platform||'PS5 • Primary / Secondary') : 'PS5 • Primary / Secondary';
+    var platKnown=false;
+    Array.prototype.forEach.call(platSel.options,function(o){ if(o.value===platVal) platKnown=true; });
+    var platExtra=platSel.querySelector('option[data-extra]');
+    if(platExtra) platExtra.parentNode.removeChild(platExtra);
+    if(!platKnown){
+      var opt=document.createElement('option'); opt.value=platVal; opt.textContent=platVal;
+      opt.setAttribute('data-extra','1'); platSel.appendChild(opt);
+    }
+    platSel.value=platVal;
     $('lxadEdDesc').value = g ? (g.desc||'') : '';
     $('lxadEdBadge').value = g ? (g.badge||'') : '';
     $('lxadEdNote').value = g && g.notes && g.notes.length ? g.notes[0] : '';

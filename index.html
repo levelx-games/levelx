@@ -2195,7 +2195,24 @@ initStoreProFeatures();renderPlus();renderCart();
   'use strict';
   var WA='201285549170';
   var SITE='https://levelx-games.github.io/levelx/';
-  var TRAILERS={}; /* game title -> YouTube id, filled when a verified trailer exists */
+  /* game title -> YouTube id of the official trailer (checked against YouTube oEmbed) */
+  var TRAILERS={
+    'Grand Theft Auto V GTA 5':'hvoD7ehZPcM',
+    'Red Dead Redemption 2':'gmA6MrX81z4',
+    'God of War Ragnarök':'g1wr0DfV73E',
+    'Ghost of Yotei':'sLcksHR30UA'
+  };
+  /* trailers for games that are not in the catalogue yet, matched on the title */
+  var TRAILER_ALIASES=[{re:/fc\s*27/i,id:'zEcmpr1Ssr8'}];
+  function trailerIdFor(title){
+    var t=String(title||'').trim();
+    if(TRAILERS[t]) return TRAILERS[t];
+    var norm=function(s){ return String(s).toLowerCase().replace(/[\u2018\u2019']/g,"'").replace(/\s+/g,' ').trim(); };
+    var n=norm(t), k;
+    for(k in TRAILERS){ if(norm(k)===n) return TRAILERS[k]; }
+    for(var i=0;i<TRAILER_ALIASES.length;i++){ if(TRAILER_ALIASES[i].re.test(t)) return TRAILER_ALIASES[i].id; }
+    return '';
+  }
 
   var CSS=''
   +'.lx-howto{margin:26px auto 10px;max-width:1100px;padding:0 14px;direction:rtl}'
@@ -2262,7 +2279,7 @@ initStoreProFeatures();renderPlus();renderCart();
       var cover=document.getElementById('detailsCover');
       if(cover&&cover.parentNode) cover.insertAdjacentElement('afterend',slot); else modal.appendChild(slot);
     }
-    var id=TRAILERS[t];
+    var id=trailerIdFor(t);
     var want=id?('https://www.youtube.com/embed/'+id+'?rel=0'):'';
     if(slot.getAttribute('data-src')===want) return;
     slot.setAttribute('data-src',want);

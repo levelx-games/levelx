@@ -2221,7 +2221,11 @@ initStoreProFeatures();renderPlus();renderCart();
     'Silent Hill f':'he3y06o6JX8'
   };
   /* trailer for a game that is not in the catalogue yet, matched on the title */
-  var TRAILER_ALIASES=[{re:/fc\s*27/i,id:'zEcmpr1Ssr8'}];
+  var TRAILER_ALIASES=[
+    {re:/fc\s*27/i,id:'zEcmpr1Ssr8'},
+    {re:/playstation\s*plus/i,id:'5StHEUsIV3Q'},
+    {re:/grand theft auto vi|gta\s*6/i,id:'VQRLujxTm3c'}
+  ];
   function trailerIdFor(title){
     var t=String(title||'').trim();
     if(TRAILERS[t]) return TRAILERS[t];

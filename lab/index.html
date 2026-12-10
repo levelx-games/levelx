@@ -18,7 +18,7 @@
 }
 html,body{margin:0;background:var(--bg);color:var(--txt);
   font-family:"SF Arabic","Segoe UI",Tahoma,Arial,Helvetica,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
 body{background:radial-gradient(900px 420px at 50% -140px,rgba(255,255,255,.07),transparent 62%),var(--bg)}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer}
@@ -448,6 +448,7 @@ function openSheet(i){
   const g=DATA.games[i];
   const rows=(g.editions||[]).map((e,k)=>{
     const kind=/primary/i.test(e.label)?'Primary':(/secondary/i.test(e.label)?'Secondary':'Edition');
+    const showKind=/primary|secondary/i.test(e.label)?'':kind;
     return '<div class="ed"><div class="l"><b>'+esc(e.label)+'</b><small>'+kind+'</small></div>'
       +'<div class="p">'+money(e.price)+'</div>'
       +'<button class="add" type="button" data-add="'+i+':'+k+'" aria-label="أضف">+</button></div>';

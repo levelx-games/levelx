@@ -513,6 +513,8 @@ button{filter:none}
 #faq .lx-faq-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:14px;background:#25d366;color:#06230f;font-weight:900;text-decoration:none;font-size:14px}
 .site-section{scroll-margin-top:80px}
 .lx-main-nav{top:var(--lx-hh,67px)!important}
+.lx-tab{display:none}
+.lx-tab.lx-on{display:block}
 .site-section{scroll-margin-top:calc(var(--lx-hh,67px) + 76px)}
 @media(max-width:600px){#faq.site-section .lx-faq-wrap{margin:12px auto 30px}#faq .lx-faq-title{font-size:20px}#faq summary{font-size:13.5px;padding:13px 14px;padding-left:34px}#faq summary::before{left:12px;top:12px}#faq .lx-faq-a{font-size:13px;padding:0 14px 13px}}
 </style>
@@ -589,7 +591,8 @@ button{filter:none}
 <button class="lx-nav-item" data-section="contact" onclick="showSection('contact')" type="button"><span class="lx-nav-icon">💬</span><span class="lx-nav-copy"><b>تواصل معنا</b><small>الطلبات والدعم</small></span></button>
 </div></nav>
 <main>
-  <section class="lx-home-hero" aria-label="LEVEL X welcome">
+  <div class="lx-tab" data-lx-tab="games">
+<section class="lx-home-hero" aria-label="LEVEL X welcome">
     <div class="lx-hero-orb orb-a"></div><div class="lx-hero-orb orb-b"></div>
     <div class="lx-hero-inner">
       <div class="lx-hero-mini"><span></span> LEVEL X <b>ONLINE</b></div>
@@ -602,6 +605,8 @@ button{filter:none}
   <div class="lx-search-title">🔎 دور على لعبتك بسرعة</div>
   <input class="search" id="search" placeholder="اكتب اسم اللعبة أو الاشتراك..." oninput="filterCards()">
   <div id="searchResultCount" class="search-result-count" aria-live="polite"></div>
+<div class="lx-tab" data-lx-tab="luckywheel">
+</div>
 <section class="site-section lucky-wheel-section" data-section="luckywheel" id="luckywheel">
   <div class="lucky-head">
     <button type="button" class="lucky-back" onclick="showSection('games')">↩ رجوع للموقع</button>
@@ -624,10 +629,12 @@ button{filter:none}
   <div class="lucky-result" id="luckyResult" aria-live="polite">
     <strong>جاهز؟</strong><span>اضغط «لف العجلة»</span>
   </div>
-</section>
+</section></div>
+
 
   
 
+<div class="lx-tab" data-lx-tab="faq">
 <section id="faq" class="site-section" data-section="faq">
   <div class="lx-faq-wrap">
     <h2 class="lx-faq-title">أسئلة شائعة</h2>
@@ -640,7 +647,9 @@ button{filter:none}
     <details><summary>إزاي أتواصل معاكم؟</summary><div class="lx-faq-a">واتساب <a href="https://wa.me/201285549170">01285549170</a>، ده رقم الطلبات والدعم. بنرد على أي سؤال قبل الشراء وبعدها.</div></details>
     <a class="lx-faq-cta" href="https://wa.me/201285549170?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D9%84%D8%B9%D8%A8%D8%A9%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A">💬 اسأل على واتساب</a>
   </div>
-</section>
+</section></div>
+
+<div class="lx-tab" data-lx-tab="contact">
 <section id="contact" class="whatsapp-contact-section site-section" data-section="contact">
   <div class="whatsapp-contact-head">
     <h2>💬 اطلب وتواصل معنا</h2>
@@ -673,14 +682,17 @@ button{filter:none}
   </div>
   <div class="store-trust-grid"><div class="store-trust-card"><strong>🛡️ ضمان التفعيل</strong><span>مساعدة مباشرة لو حصلت مشكلة في خطوات التفعيل حسب نوع المنتج.</span></div><div class="store-trust-card"><strong>💬 دعم واتساب</strong><span>التواصل معك قبل وبعد الطلب لتأكيد التفاصيل وطريقة الاستلام.</span></div><div class="store-trust-card"><strong>🔐 بيانات واضحة</strong><span>تفاصيل Primary وSecondary والأسعار تظهر قبل إضافة أي منتج للسلة.</span></div></div>
   <div class="store-faq"><details><summary>ما الفرق بين Primary وSecondary؟</summary><p>Primary يسمح باستخدام المحتوى من الحساب الشخصي بعد تفعيل الحساب بالطريقة الموضحة من المتجر، بينما Secondary يتطلب استخدام الحساب المقدم والاتصال بالإنترنت أثناء اللعب.</p></details><details><summary>كيف يتم تأكيد الطلب؟</summary><p>أضف المنتجات للسلة، راجع الكميات والإجمالي، ثم اضغط «إرسال ملخص الطلب على واتساب» للتواصل معنا وتأكيد الدفع والتفعيل.</p></details><details><summary>هل أقدر أطلب لعبة مش موجودة؟</summary><p>أيوه، استخدم خيار «لعبة مش موجودة؟» في واتساب وابعت اسم اللعبة.</p></details><details><summary>متى أستلم تفاصيل الطلب؟</summary><p>بعد تأكيد الطلب والدفع يتم التنسيق معك عبر واتساب على طريقة الاستلام والتفعيل المناسبة للمنتج.</p></details></div>
-</section>
+</section></div>
+
 
   
 
+<div class="lx-tab" data-lx-tab="games">
 <div class="store-filter-bar" id="storeFilterBar"><button class="store-filter-btn active" type="button" data-filter="all">🎮 الكل</button><button class="store-filter-btn" type="button" data-filter="PS5">PS5</button><button class="store-filter-btn" type="button" data-filter="PS4">PS4</button><button class="store-filter-btn" type="button" data-filter="Primary">Primary</button><button class="store-filter-btn" type="button" data-filter="Secondary">Secondary</button></div>
 <section class="lx-discovery" aria-label="اكتشف الألعاب"><div class="lx-discovery-head"><div><span class="lx-kicker">LEVEL X DISCOVERY</span><h2>اختار لعبتك بطريقتك</h2><p>فلتر الألعاب حسب الجهاز، رتّب الأسعار، وافتح التفاصيل قبل ما تطلب.</p></div><div class="lx-live"><i></i> تجربة تفاعلية</div></div><div class="lx-tools-row"><div class="lx-platform-filters" role="group" aria-label="فلترة حسب الجهاز"><button class="lx-filter active" data-platform="all">كل الألعاب</button><button class="lx-filter" data-platform="ps5">PS5</button><button class="lx-filter" data-platform="ps4">PS4</button></div><label class="lx-sort-wrap">ترتيب السعر <select id="lxSort"><option value="default">الترتيب الأصلي</option><option value="low">من الأقل للأعلى</option><option value="high">من الأعلى للأقل</option></select></label></div><div class="lx-discovery-foot"><span id="lxCount">جاري عرض الألعاب</span><span>اضغط «التفاصيل» لمراجعة النسخ والأسعار</span></div></section>
 <section class="grid site-section active" id="products" data-section="games">
 </section>
+</div>
 <script type="application/json" id="lx-default-data">{"version":3,"games":[{"title":"Marvel’s Spider-Man 2","platform":"PS5 • Primary / Secondary","cover":"covers/1123bcb175.jpg","editions":[{"label":"PS5 Primary","price":1400},{"label":"Secondary","price":800}],"badge":"","notes":[],"desc":"انطلق في مغامرة أكشن قوية في نيويورك مع بيتر باركر ومايلز موراليس، وواجه أعداءً خطرين بقوى وقدرات متنوعة."},{"title":"Red Dead Redemption 2","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/a1b460b47c.jpg","editions":[{"label":"PS5 Primary","price":500},{"label":"PS4 Primary","price":400},{"label":"Secondary","price":300}],"badge":"","notes":[],"desc":"مغامرة عالم مفتوح ضخمة في الغرب الأمريكي، تركز على قصة آرثر مورغان وعصابة فان دير ليند أثناء تغير عصر الغرب."},{"title":"Grand Theft Auto V GTA 5","platform":"PS5 / PS4 • Primary","cover":"covers/4c6859d7d9.jpg","editions":[{"label":"PS5 Primary","price":650},{"label":"PS4 Primary","price":450}],"badge":"","notes":[],"desc":"عالم مفتوح مليء بالمهمات والقيادة والمطاردات، مع ثلاث شخصيات رئيسية وقصة تجمع أحداثًا متشابكة في لوس سانتوس."},{"title":"Assassin's Creed Mirage Deluxe Edition","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/8c9785d083.jpg","editions":[{"label":"PS5 Primary","price":500},{"label":"PS4 Primary","price":400},{"label":"Secondary","price":250}],"badge":"","notes":[],"desc":"مغامرة أكشن وتسلل في بغداد التاريخية، تتابع رحلة باسم وتطوره من لص شوارع إلى قاتل محترف."},{"title":"Ghost of Tsushima DIRECTOR’S CUT","platform":"PS5 • Primary / Secondary","cover":"covers/a6f8bca942.jpg","editions":[{"label":"PS5 Primary","price":550},{"label":"Secondary","price":300}],"badge":"","notes":[],"desc":"رحلة ساموراي في جزيرة تسوشيما خلال الغزو المغولي، تجمع بين القتال بالسيف والاستكشاف والتسلل."},{"title":"God of War Ragnarök","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/c72980ea69.jpg","editions":[{"label":"PS5 Primary","price":950},{"label":"PS4 Primary","price":650},{"label":"Secondary","price":550}],"badge":"","notes":[],"desc":"مغامرة أكشن أسطورية تتابع كريتوس وأتريوس في مواجهة أحداث راجناروك وشخصيات من الأساطير الإسكندنافية."},{"title":"WWE 2K26","platform":"PS5 • Secondary","cover":"covers/0cb8052d88.jpg","editions":[{"label":"Secondary","price":800}],"badge":"","notes":[],"desc":"تجربة مصارعة تتيح لك خوض مباريات WWE والتحكم في مجموعة من النجوم وبناء لحظاتك داخل الحلبة."},{"title":"A Way Out","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/f2091e8a56.jpg","editions":[{"label":"PS5 Primary","price":350},{"label":"PS4 Primary","price":300},{"label":"Secondary","price":250}],"badge":"","notes":[],"desc":"مغامرة تعاونية مصممة لشخصين، حيث يتعاون لاعبان لمساعدة ليو وفينسنت على الهروب وخوض سلسلة من الأحداث المشتركة."},{"title":"Devil May Cry 5 Deluxe Edition","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/dd5909a3c9.jpg","editions":[{"label":"PS5 Primary","price":350},{"label":"PS4 Primary","price":300},{"label":"Secondary","price":250}],"badge":"","notes":[],"desc":"أكشن سريع ومواجهات شياطين بأسلوب قتالي متنوع، مع شخصيات قابلة للعب وقدرات كومبو قوية."},{"title":"Metro Saga Bundle","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/7ba9101133.jpg","editions":[{"label":"PS5 Primary","price":350},{"label":"PS4 Primary","price":300},{"label":"Secondary","price":200}],"badge":"","notes":[],"desc":"مجموعة ألعاب Metro في أجواء ما بعد الكارثة، تجمع بين الاستكشاف والقتال والبقاء داخل عالم مظلم وخطير."},{"title":"Uncharted 4 + The Lost Legacy","platform":"🎮 لعبتين • PS5 / PS4 • Primary / Secondary","cover":"covers/d2f0cf18bf.jpg","editions":[{"label":"PS4 Primary","price":330},{"label":"PS5 Primary","price":300},{"label":"Secondary","price":230}],"badge":"","notes":[],"desc":"باندل يضم لعبتين كاملتين من سلسلة Uncharted: Uncharted 4: A Thief’s End وUncharted: The Lost Legacy، في عرض واحد."},{"title":"Crash + N. Sane Trilogy + Bandicoot Bundle","platform":"3 ألعاب كاملة • PS4 / PS5 • Primary / Secondary","cover":"covers/eb104bd5df.jpg","editions":[{"label":"Primary PS4","price":350},{"label":"Primary PS5","price":700},{"label":"Secondary","price":375}],"badge":"","notes":[],"desc":""},{"title":"The Last of Us Part I Remake","platform":"PS5 • Primary / Secondary","cover":"covers/2a34cff11c.jpg","editions":[{"label":"Primary PS5","price":979},{"label":"Secondary PS5","price":650}],"badge":"","notes":[],"desc":""},{"title":"The Last of Us Part II","platform":"PS4 / PS5 • Primary / Secondary","cover":"covers/aedb8a392c.jpg","editions":[{"label":"Primary PS4","price":375},{"label":"Primary PS5","price":575},{"label":"Secondary","price":349}],"badge":"","notes":[],"desc":""},{"title":"Ghost of Yōtei","platform":"PS5 • Primary / Secondary / Full","cover":"covers/0b6e0065bc.jpg","editions":[{"label":"Primary PS5","price":1675},{"label":"Secondary PS5","price":1149},{"label":"Full","price":2549}],"badge":"🔥 NEW OFFER","notes":["🇪🇬 اللعبة تدعم اللغة العربية المترجمة","⚡ سعر العرض حتى نفاذ الكمية"],"desc":""},{"title":"Call of Duty: Modern Warfare 4","platform":"PS5 • Primary / Secondary / Full","cover":"covers/9558c16fc8.jpg","editions":[{"label":"Primary","price":2149},{"label":"Secondary","price":1649},{"label":"Full","price":3550}],"badge":"🔥 NEW","notes":[],"desc":""},{"title":"Phantom Blade Zero","platform":"PS5 • Primary / Secondary","cover":"covers/df1e5697d3.jpg","editions":[{"label":"Primary","price":2049},{"label":"Secondary","price":1549}],"badge":"🔥 NEW","notes":["⚡ العرض الجديد"],"desc":""},{"title":"Naruto x Boruto Ultimate Ninja Storm Connections","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/3aa901e130.jpg","editions":[{"label":"Primary PS5","price":550},{"label":"Primary PS4","price":600},{"label":"Secondary","price":500}],"badge":"","notes":[],"desc":""},{"title":"Overcooked! All You Can Eat","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/d93c7e1f38.jpg","editions":[{"label":"Primary PS5","price":250},{"label":"Primary PS4","price":200},{"label":"Secondary","price":200}],"badge":"","notes":[],"desc":""},{"title":"The Crew Motorfest","platform":"PS5 / PS4 • Primary / Secondary","cover":"covers/3426da4764.jpg","editions":[{"label":"Primary PS5","price":550},{"label":"Primary PS4","price":550},{"label":"Secondary","price":400}],"badge":"","notes":[],"desc":""},{"title":"God of War: Laufey","platform":"PS5 • Primary / Secondary","cover":"covers/a2a177f334.jpg","editions":[{"label":"Primary PS5","price":2200},{"label":"Secondary","price":1600}],"badge":"","notes":[],"desc":""},{"title":"Silent Hill f","platform":"PS5 • Primary / Secondary","cover":"covers/c33494a5a8.jpg","editions":[{"label":"Primary PS5","price":1800},{"label":"Secondary","price":1300}],"badge":"","notes":[],"desc":""},{"title":"EA SPORTS FC 27 — Standard","platform":"PS4 / PS5 • Primary / Secondary","cover":"covers/1b9cc14bbe.jpg","editions":[{"label":"PS5 Primary","price":1850},{"label":"PS4 Primary","price":750},{"label":"Secondary","price":1050}],"badge":"","notes":[],"desc":""},{"title":"EA SPORTS FC 27 — Ultimate","platform":"PS4 / PS5 • Primary / Secondary • Ultimate Edition","cover":"covers/173df5d89e.jpg","editions":[{"label":"Ultimate Edition PS4 & PS5","price":5237},{"label":"PS5 Primary","price":2100},{"label":"PS4 Primary","price":900},{"label":"Secondary","price":2100}],"badge":"","notes":["جميع الجوائز تأتي للسكندري في النسخة الالتيميت والالتيميت بلص. البرايمري يحصل فقط على إيرلي أكسس أسبوع فقط."],"desc":""},{"title":"Grand Theft Auto VI (GTA 6)","platform":"PS5 • Primary / Secondary / Full","cover":"covers/3c3c33c2b7.jpg","editions":[{"label":"PS5 Primary","price":2400},{"label":"PS5 Secondary","price":1400},{"label":"Full","price":3700}],"badge":"","notes":[],"desc":""},{"title":"Grand Theft Auto VI Ultimate Edition","platform":"PS5 • Primary / Secondary / Full • Ultimate Edition","cover":"covers/6db888d36d.jpg","editions":[{"label":"PS5 Primary","price":2800},{"label":"PS5 Secondary","price":2000},{"label":"Full","price":4700}],"badge":"","notes":[],"desc":""}],"plus":[{"title":"PlayStation Plus – Essential","note":"PS4 • Primary / Secondary • 🔥 عرض","img":"covers/9fe1988d45.jpg","rows":[{"size":"سنة","kind":"Primary","price":400},{"size":"سنة","kind":"Secondary","price":275},{"size":"10 شهور","kind":"Primary","price":350},{"size":"10 شهور","kind":"Secondary","price":300},{"size":"3 شهور","kind":"Primary","price":250},{"size":"3 شهور","kind":"Secondary","price":225},{"size":"شهر","kind":"Primary","price":150},{"size":"شهر","kind":"Secondary","price":125},{"size":"أقل من شهر (10–25 يوم)","kind":"Primary","price":150},{"size":"أقل من شهر (10–25 يوم)","kind":"Secondary","price":100}]},{"title":"PlayStation Plus – Extra","note":"PS4 • Primary / Secondary • 🔥 عرض","img":"covers/93d83d259c.jpg","rows":[{"size":"سنة","kind":"Primary","price":900},{"size":"سنة","kind":"Secondary","price":920},{"size":"3 شهور","kind":"Primary","price":520},{"size":"3 شهور","kind":"Secondary","price":520}]},{"title":"PlayStation Plus – Premium","note":"PS4 • Primary / Secondary • 🔥 عرض","img":"covers/7c55a8a54f.jpg","rows":[{"size":"سنة","kind":"Primary","price":1100},{"size":"سنة","kind":"Secondary","price":1050},{"size":"3 شهور","kind":"Primary","price":650},{"size":"3 شهور","kind":"Secondary","price":1000}]}],"plusVersion":2,"updated_at":1796868904899}</script>
 <script id="lx-render-data">/* LEVEL X data layer + buyer-side renderer (inserted before the site's own scripts) */
 (function(){
@@ -827,11 +839,13 @@ button{filter:none}
 </script>
 
 
+<div class="lx-tab" data-lx-tab="plus">
 <section id="plus" class="plus-section site-section" data-section="plus">
     <h2 class="psplus-title">☆ PlayStation Plus</h2>
     <p class="psplus-note">أسعار PS Plus — Primary و Secondary. التفعيل خلال 35 دقيقة.</p>
     <div id="plusList"></div>
-  </section>
+  </section></div>
+
 
   <div id="productModal" class="modal" onclick="closeModal(event)">
     <div class="modal-box">
@@ -970,12 +984,23 @@ function jumpToBundle(term){
  const card=cards.find(c=>{const h=c.querySelector('h3'); return (h?h.textContent:c.innerText).toLowerCase().includes(wanted);}) || cards.find(c=>c.innerText.toLowerCase().includes(wanted));
  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:550});}
 }
-function showSection(which){
- document.querySelectorAll('.site-section').forEach(s=>s.classList.remove('active'));
- const target = document.querySelector('.site-section[data-section="'+which+'"]');
- if(target){target.classList.add('active');target.scrollIntoView({behavior:'smooth',block:'start'});}
- document.querySelectorAll('.lx-nav-item').forEach(t=>t.classList.toggle('active',t.dataset.section===which));
+var LX_TABS=['games','plus','luckywheel','faq','contact'];
+function lxNavOffset(){var h=document.querySelector('.header'),n=document.querySelector('.lx-main-nav');return (h?h.offsetHeight:0)+(n?n.offsetHeight:0)+8;}
+function showSection(which,opts){
+ opts=opts||{};
+ if(LX_TABS.indexOf(which)<0)which='games';
+ document.querySelectorAll('main > .lx-tab').forEach(function(w){w.classList.toggle('lx-on',w.getAttribute('data-lx-tab')===which);});
+ document.querySelectorAll('.site-section').forEach(function(s){s.classList.remove('active');});
+ var target=document.querySelector('.site-section[data-section="'+which+'"]');
+ if(target)target.classList.add('active');
+ document.querySelectorAll('.lx-nav-item').forEach(function(t){t.classList.toggle('active',t.dataset.section===which);});
+ document.body.setAttribute('data-lx-tab',which);
+ var wrap=document.querySelector('main > .lx-tab.lx-on');
+ if(wrap&&!opts.noScroll){var top=wrap.getBoundingClientRect().top+window.pageYOffset-lxNavOffset();if(top<0)top=0;window.scrollTo(0,top);}
+ if(!opts.noHash&&location.hash!=='#'+which){try{history.pushState({lxTab:which},'','#'+which);}catch(e){location.hash=which;}}
 }
+window.addEventListener('hashchange',function(){showSection((location.hash||'').replace('#','')||'games',{noHash:true});});
+window.addEventListener('popstate',function(){showSection((location.hash||'').replace('#','')||'games',{noHash:true});});
 function checkout(){
  if(!cart.length){alert('السلة فارغة');return}
  const groups=cartGroups();const total=cart.reduce((sum,x)=>sum+x.price,0);
@@ -2468,7 +2493,7 @@ initStoreProFeatures();renderPlus();renderCart();
   window.addEventListener('load', mount);
 })();
 </script>
-<script id="lx-nav-offset-script">(function(){function s(){var h=document.querySelector('.header');var v=((h?h.offsetHeight:67)+0)+'px';document.documentElement.style.setProperty('--lx-hh',v);}s();window.addEventListener('resize',s);window.addEventListener('load',s);setTimeout(s,600);})();</script>
+<script id="lx-nav-offset-script">(function(){function s(){var h=document.querySelector('.header');var v=((h?h.offsetHeight:67)+0)+'px';document.documentElement.style.setProperty('--lx-hh',v);}s();window.addEventListener('resize',s);window.addEventListener('load',s);setTimeout(s,600);try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}window.addEventListener('load',function(){try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}});})();</script>
 </body>
 </html>
 

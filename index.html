@@ -510,6 +510,38 @@ button{filter:none}
 .site-section{scroll-margin-top:calc(var(--lx-hh,67px) + 76px)}
 @media(max-width:600px){#faq.site-section .lx-faq-wrap{margin:12px auto 30px}#faq .lx-faq-title{font-size:20px}#faq summary{font-size:13.5px;padding:13px 14px;padding-left:34px}#faq summary::before{left:12px;top:12px}#faq .lx-faq-a{font-size:13px;padding:0 14px 13px}}
 </style>
+<style id="lx-v2-refresh">
+.lx-hero-v2{padding:0!important;border-radius:26px!important;margin:14px 0 16px!important;overflow:hidden!important}
+.lx-hero-v2 .lx-v2-inner{padding:0 0 16px!important;text-align:center!important;min-height:0!important}
+.lx-v2-art{position:relative;height:186px;overflow:hidden;background:#05070d}
+.lx-v2-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.lx-v2-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,19,0) 45%,rgba(6,7,19,.92) 100%)}
+.lx-v2-art span{position:absolute;left:12px;bottom:10px;z-index:2;background:#d4af37;color:#0a0a0a;font-size:10px;font-weight:900;padding:5px 10px;border-radius:999px;letter-spacing:.2px}
+.lx-hero-v2 .lx-hero-mini{margin:12px auto 10px!important;font-size:9.5px!important}
+.lx-v2-h1{font-size:27px!important;line-height:1.3!important;margin:0 12px 9px!important;font-weight:1000!important;color:#fff!important;text-shadow:0 2px 18px #0009!important;letter-spacing:-.2px}
+.lx-v2-hl{color:#d4af37!important;background:none!important;-webkit-text-fill-color:#d4af37}
+.lx-v2-sub{font-size:12.5px!important;line-height:1.75!important;color:#aeb9ca!important;margin:0 16px 13px!important;max-width:none!important}
+.lx-v2-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 10px 14px}
+.lx-v2-chips span{font-size:10.5px;font-weight:800;color:#e8eef7;background:#0d131d;border:1px solid #22303f;border-radius:999px;padding:6px 10px}
+.lx-v2-cta{display:grid;gap:8px;margin:0 12px}
+.lx-v2-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:15px;background:#25d366;color:#06230f!important;font-size:15px;font-weight:900;text-decoration:none!important;box-shadow:0 10px 24px rgba(37,211,102,.22)}
+.lx-v2-browse{min-height:44px;border-radius:14px;background:#11161f;border:1px solid #d4af37;color:#d4af37;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit}
+.lx-v2-price{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:6px 0 0;color:#d4af37;font-weight:1000;line-height:1}
+.lx-v2-sec{font-size:9.5px;color:#8d9bb0;text-align:center;margin:3px 0 0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-v2-price small{font-size:9.5px;color:#8d9bb0;font-weight:800}
+.lx-v2-price b{font-size:21px;letter-spacing:-.4px}
+.lx-v2-price i{font-style:normal;font-size:10px;font-weight:900;color:#d4af37}
+#products.grid .card{border-radius:14px!important;position:relative!important}
+#products.grid .card .info{padding:7px 9px 9px!important;gap:3px!important}
+#products.grid .card h3{font-size:12.5px!important;line-height:1.35!important;min-height:0!important;max-height:35px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:2px 0 0!important}
+#products.grid .card .info p{font-size:9.5px!important;color:#7f8ea3!important;min-height:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important}
+#products.grid .card .lx-plat-badge{position:absolute!important;left:8px!important;top:8px!important;z-index:3!important;font-size:8.5px!important;padding:3px 7px!important;margin:0!important;border-radius:6px!important;box-shadow:0 3px 10px #0009}
+#products.grid .card .lx-feature-tag{display:none!important}
+#products.grid .card .game-details-btn{min-height:31px!important;font-size:11.5px!important;margin-top:4px!important;border-radius:9px!important;padding:4px 6px!important}
+#products.grid .card .lx-share{font-size:10px!important;margin-top:3px!important;padding:2px 4px!important}
+#products.grid .card .store-badge{font-size:8.5px!important;padding:3px 7px!important}
+@media(max-width:600px){.lx-v2-art{height:172px}.lx-v2-h1{font-size:25px!important}.lx-v2-sub{font-size:12px!important}}
+</style>
 </head>
 <body>
 <div id="voiceIntro" class="levelx-entrance lx-intro-new">
@@ -583,14 +615,15 @@ button{filter:none}
 </div></nav>
 <main>
   <div class="lx-tab" data-lx-tab="games">
-<section class="lx-home-hero" aria-label="LEVEL X welcome">
+<section class="lx-home-hero lx-hero-v2" aria-label="LEVEL X welcome">
     <div class="lx-hero-orb orb-a"></div><div class="lx-hero-orb orb-b"></div>
-    <div class="lx-hero-inner">
+    <div class="lx-v2-art"><img src="covers/0b6e0065bc.jpg" alt="Ghost of Yotei"><span>🔥 جديد في المتجر</span></div>
+    <div class="lx-hero-inner lx-v2-inner">
       <div class="lx-hero-mini"><span></span> LEVEL X <b>ONLINE</b></div>
-      <div class="pill">✨ أفضل أسعار ألعاب PlayStation و PS Plus</div>
-      <h2>العب <span class="red">أقوى</span> بمستوى LEVEL X</h2>
-      <p class="lead">ألعاب بلايستيشن واشتراكات PS Plus بأسعار منافسة، تفعيل سريع وآمن، ودعم مباشر عبر واتساب.</p>
-      <div class="buttons"><button class="btn primary" onclick="showSection('games')" type="button">🎮 تصفح الألعاب</button><button class="btn" onclick="showSection('plus')" type="button">⭐ احصل على PS Plus</button><button class="btn" onclick="showSection('contact')" type="button">💬 تواصل معنا</button></div>
+      <h2 class="lx-v2-h1">تفعيل في <span class="lx-v2-hl">٣٥ دقيقة</span><br>وضمان لحد ما تلعب</h2>
+      <p class="lx-v2-sub">ألعاب PlayStation واشتراكات PS Plus بأسعار منافسة، وتفعيل معاك خطوة بخطوة على واتساب.</p>
+      <div class="lx-v2-chips"><span>⚡ تفعيل في ٣٥ دقيقة</span><span>🛡️ ضمان التفعيل</span><span>💬 دعم واتساب</span></div>
+      <div class="lx-v2-cta"><a class="lx-v2-wa" href="https://wa.me/201285549170?text=%D8%A3%D9%87%D9%84%D8%A7%20LEVEL%20X%20%F0%9F%91%8B" target="_blank" rel="noopener">💬 اطلب على واتساب</a><button class="lx-v2-browse" type="button" onclick="showSection('games')">🎮 تصفح الألعاب</button></div>
     </div>
   </section>
   <div class="lx-search-title">🔎 دور على لعبتك بسرعة</div>
@@ -752,7 +785,13 @@ button{filter:none}
     if(/primary/i.test(edSrc)) edList.push('primary');
     if(/secondary/i.test(edSrc)) edList.push('secondary');
     var platBadge=plats.length===2?'PS5 + PS4':(plats.length===1?plats[0].toUpperCase():'');
-    return '<article class="card" data-id="'+esc(g.id||'')+'" data-desc="'+esc(g.desc||'')+'" data-plat="'+plats.join(' ')+'" data-ed="'+edList.join(' ')+'">'+cover+
+    var prim=eds.filter(function(e){ return /primary/i.test(e.label); }).map(function(e){ return Number(e.price); }).filter(function(p){ return p>0; });
+    var sec=eds.filter(function(e){ return /secondary/i.test(e.label); }).map(function(e){ return Number(e.price); }).filter(function(p){ return p>0; });
+    var mainP=prim.length?Math.min.apply(null,prim):(sec.length?Math.min.apply(null,sec):0);
+    var secP=(prim.length&&sec.length)?Math.min.apply(null,sec):0;
+    var showMin=(prim.length>1)||(!prim.length&&sec.length>1);
+    var priceBlock=mainP?('<div class="lx-v2-price">'+(showMin?'<small>من</small>':'')+'<b>'+mainP+'</b><i>ج.م</i></div>'+(secP?'<div class="lx-v2-sec">السكندري '+secP+' ج.م</div>':'')):'';
+    return '<article class="card" data-id="'+esc(g.id||'')+'" data-desc="'+esc(g.desc||'')+'" data-plat="'+plats.join(' ')+'" data-ed="'+edList.join(' ')+'">'+cover+priceBlock+
       '<div class="info">'+(platBadge?'<span class="lx-plat-badge">'+esc(platBadge)+'</span>':'')+'<h3>'+esc(g.title)+'</h3><p style="color:#8d9bb0">'+esc(g.platform||'')+'</p>'+
       notes+rows+buys+'<button class="game-details-btn" type="button">التفاصيل</button></div></article>';
   }

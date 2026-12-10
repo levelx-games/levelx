@@ -182,21 +182,6 @@ header,main{position:relative}
 #plusList.plus-games-grid .add{background:#ffffff;color:#fff;border-radius:10px;padding:7px 9px;font-size:11px}
 @media(max-width:600px){#plusList.plus-games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#plusList.plus-games-grid .ps-group{border-radius:12px}#plusList.plus-games-grid .ps-group h3{font-size:12px;padding:9px 8px 3px}#plusList.plus-games-grid .ps-group .region{font-size:9px;padding:0 8px 7px}#plusList.plus-games-grid .ps-row{margin:0 8px;padding:7px 0;gap:5px}#plusList.plus-games-grid .ps-name{font-size:10px}.ps-type{font-size:8px}.ps-price{font-size:10px}#plusList.plus-games-grid .add{font-size:9px;padding:6px 7px}}
 </style>
-<style id="lucky-wheel-style">
-.lucky-wheel-launch{margin-top:2px!important}
-.lucky-wheel-section{padding:10px 0 35px;text-align:center}
-.lucky-head h2{margin:8px 0 4px;font-size:30px}.lucky-head p{margin:0 0 14px;color:#9aa4b4}
-.lucky-back{border:1px solid #303746;background:#11151d;color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer}
-.lucky-wheel-wrap{position:relative;width:min(92vw,430px);aspect-ratio:1;margin:12px auto 22px}
-.lucky-wheel{position:absolute;inset:0;border-radius:50%;border:9px solid #ffffff;background:conic-gradient(from -30deg,#ffffff 0 60deg,#111827 60deg 120deg,#d1d5db 120deg 180deg,#172033 180deg 240deg,#ffffff 240deg 300deg,#0f172a 300deg 360deg);box-shadow:0 0 0 5px #171a20,0 12px 30px rgba(0,0,0,.5);transition:transform 4s cubic-bezier(.12,.72,.12,1);overflow:hidden}
-.lucky-pointer{position:absolute;z-index:8;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:38px solid #d1d5db;filter:drop-shadow(0 3px 2px #000)}
-.lucky-label{position:absolute;z-index:2;width:29%;min-height:52px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;color:#fff;text-shadow:0 2px 3px #000;font-size:14px;font-weight:800;pointer-events:none}
-.lucky-label b{font-size:18px;color:#fff}.l0{left:50%;top:15%}.l1{left:82%;top:34%}.l2{left:82%;top:66%}.l3{left:50%;top:85%}.l4{left:18%;top:66%}.l5{left:18%;top:34%}
-.lucky-center{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#0b0d12;border:5px solid #ffffff;color:#e5e7eb;font-size:12px;font-weight:900;box-shadow:0 3px 10px #000}
-.lucky-spin{background:linear-gradient(135deg,#ffffff,#d1d5db);color:#fff;border:0;border-radius:15px;padding:15px 30px;font-size:19px;font-weight:900;cursor:pointer;min-width:220px}.lucky-spin:disabled{opacity:.55;cursor:not-allowed}
-.lucky-result{margin:18px auto 0;max-width:430px;padding:15px;border:1px solid #303746;background:#10131a;border-radius:15px}.lucky-result strong{display:block;color:#d1d5db;font-size:22px;margin-bottom:4px}.lucky-result span{color:#c4cad4}
-@media(max-width:430px){.lucky-label{width:34%;font-size:11px}.lucky-label b{font-size:15px}.lucky-center{width:68px;height:68px;font-size:10px}.lucky-wheel{border-width:7px}.lucky-pointer{border-left-width:16px;border-right-width:16px;border-top-width:32px}}
-</style>
 <style id="discount-coupon-style">
 .discount-coupon-box{margin:14px 0;padding:14px;border:1px solid #263a55;border-radius:14px;background:#0d1727}
 .discount-coupon-box h4{margin:0 0 8px;color:#fff}.discount-coupon-row{display:flex;gap:8px;align-items:center}.discount-coupon-row input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid #334b6b;background:#08111f;color:#fff;outline:none}.discount-coupon-row button{padding:11px 14px;border:0;border-radius:10px;cursor:pointer;font-weight:700;background:#e50914;color:#fff}.discount-coupon-msg{margin-top:8px;font-size:13px;color:#8d9bb0}.details-price-row.discounted{display:flex;align-items:center;justify-content:space-between;gap:12px}.details-price-row .old-price{text-decoration:line-through;opacity:.55;margin-left:8px}.details-price-row .new-price{color:#57e389}.details-discount-badge{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:999px;background:#183b29;color:#57e389;font-weight:700;font-size:12px}
@@ -330,7 +315,7 @@ body{background:radial-gradient(circle at 50% -10%,rgba(139,92,246,.14),transpar
 .logo{border:2px solid rgba(0,217,255,.7);box-shadow:0 0 22px rgba(255,255,255,.18),0 0 35px rgba(255,255,255,.12);border-radius:16px!important}
 .brand h1{background:linear-gradient(90deg,#fff,#e5e7eb,#f3f4f6);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
 .brand p{color:#9aa7c1!important}
-h2{letter-spacing:-.5px}.red,.price,.psplus-title,.ps-group h3,.ps-price,.lucky-center{color:#e5e7eb!important}
+h2{letter-spacing:-.5px}.red,.price,.psplus-title,.ps-group h3,.ps-price{color:#e5e7eb!important}
 .primary,.buy,.add,.tab.active{background:linear-gradient(135deg,#ffffff,#bfc5cc)!important;border-color:transparent!important;box-shadow:0 10px 30px rgba(255,255,255,.18)!important}
 .btn:hover,.buy:hover,.add:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .search,.tabs,.card,.ps-group,.currency,.cart,.modal-box,.cart-panel{background:rgba(9,13,27,.92)!important;border-color:rgba(255,255,255,.18)!important}
@@ -395,7 +380,7 @@ html,body{background:#000!important;color:#fff!important}
 body{background:radial-gradient(ellipse at 50% 0%,#171717 0%,#050505 42%,#000 78%)!important}
 .top,.header,.hero,.lx-home-hero,.lx-hero-inner,.levelx-entrance,.entrance-content,.entrance-glow,
 .site-section,.card,.modal-box,.modal,.details-modal,.details-box,.cart-panel,.currency-menu,
-.store-feature-card,.store-trust-card,.plus-detail-card,.plus-style-modal,.lucky-wheel-section,
+.store-feature-card,.store-trust-card,.plus-detail-card,.plus-style-modal
 .whatsapp-contact-section,.wa-main-card,.wa-note,.discount-coupon-box,.search-empty{
  background-color:#080808!important;color:#fff!important
 }
@@ -409,12 +394,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#171717 0%,#050505 42%,#000 78
 .details-discount-badge{color:#fff!important}
 .btn,.currency,.cart,.tab,.tag,.store-filter-btn,.game-details-btn,.details-buy,
 .plus-details-btn,.icon-btn,.wa-action,.wa-direct,.whatsapp-btn,.pt-whatsapp-btn,
-.lucky-wheel-launch,.checkout,.buy,.close,.details-close,.cart-remove{
+.checkout,.buy,.close,.details-close,.cart-remove{
  background:#111!important;color:#fff!important;border:1px solid #777!important;
  box-shadow:none!important
 }
 .primary,.tab.active,.store-filter-btn.active,.active .store-filter-btn,
-.buy,.checkout,.details-buy,.plus-details-btn,.lucky-spin,.lucky-wheel-launch{
+.buy,.checkout,.details-buy,.plus-details-btn{
  background:#fff!important;color:#000!important;border:1px solid #fff!important;
  box-shadow:0 0 18px #ffffff20!important
 }
@@ -442,10 +427,6 @@ button{filter:none}
 .entrance-glow,.glow-one,.glow-two,.orb-a,.orb-b,.lx-hero-orb{
  box-shadow:0 0 36px #fff2!important;background:#fff!important;opacity:.08!important
 }
-.lucky-wheel,.lucky-pointer,.lucky-center,.lucky-result,.lucky-back{
- border-color:#aaa!important;background-color:#111!important;color:#fff!important
-}
-.lucky-wheel{filter:grayscale(1)}
 .whatsapp-btn,.wa-direct,.wa-action,.pt-whatsapp,.pt-whatsapp-btn,.wa-icon,
 .whatsapp-icon,.whatsapp-top-icon{background:#111!important;color:#fff!important;border-color:#777!important}
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -597,7 +578,6 @@ button{filter:none}
 <nav class="lx-main-nav" aria-label="القائمة الرئيسية"><div class="lx-nav-inner">
 <button class="lx-nav-item active" data-section="games" onclick="showSection('games')" type="button"><span class="lx-nav-icon">🎮</span><span class="lx-nav-copy"><b>الألعاب</b><small>PlayStation Games</small></span></button>
 <button class="lx-nav-item" data-section="plus" onclick="showSection('plus')" type="button"><span class="lx-nav-icon">✦</span><span class="lx-nav-copy"><b>اشتراكات بلس</b><small>PS Plus</small></span></button>
-<button class="lx-nav-item" data-section="luckywheel" onclick="showSection('luckywheel')" type="button"><span class="lx-nav-icon">🎡</span><span class="lx-nav-copy"><b>عجلة الحظ</b><small>جرّب حظك</small></span></button>
 <button class="lx-nav-item" data-section="faq" onclick="showSection('faq')" type="button"><span class="lx-nav-icon">❓</span><span class="lx-nav-copy"><b>أسئلة شائعة</b><small>FAQ</small></span></button>
 <button class="lx-nav-item" data-section="contact" onclick="showSection('contact')" type="button"><span class="lx-nav-icon">💬</span><span class="lx-nav-copy"><b>تواصل معنا</b><small>الطلبات والدعم</small></span></button>
 </div></nav>
@@ -610,41 +590,13 @@ button{filter:none}
       <div class="pill">✨ أفضل أسعار ألعاب PlayStation و PS Plus</div>
       <h2>العب <span class="red">أقوى</span> بمستوى LEVEL X</h2>
       <p class="lead">ألعاب بلايستيشن واشتراكات PS Plus بأسعار منافسة، تفعيل سريع وآمن، ودعم مباشر عبر واتساب.</p>
-      <div class="buttons"><button class="btn primary" onclick="showSection('games')" type="button">🎮 تصفح الألعاب</button><button class="btn" onclick="showSection('plus')" type="button">⭐ احصل على PS Plus</button><button class="btn lucky-wheel-launch" onclick="showSection('luckywheel')" type="button">🎡 عجلة الحظ</button><button class="btn" onclick="showSection('contact')" type="button">💬 تواصل معنا</button></div>
+      <div class="buttons"><button class="btn primary" onclick="showSection('games')" type="button">🎮 تصفح الألعاب</button><button class="btn" onclick="showSection('plus')" type="button">⭐ احصل على PS Plus</button><button class="btn" onclick="showSection('contact')" type="button">💬 تواصل معنا</button></div>
     </div>
   </section>
   <div class="lx-search-title">🔎 دور على لعبتك بسرعة</div>
   <input class="search" id="search" placeholder="اكتب اسم اللعبة أو الاشتراك..." oninput="filterCards()">
   <div id="searchResultCount" class="search-result-count" aria-live="polite"></div>
 </div>
-<div class="lx-tab" data-lx-tab="luckywheel">
-<section class="site-section lucky-wheel-section" data-section="luckywheel" id="luckywheel">
-  <div class="lucky-head">
-    <button type="button" class="lucky-back" onclick="showSection('games')">↩ رجوع للموقع</button>
-    <h2>🎡 عجلة الحظ</h2>
-    <p>لف العجلة واكتشف خصمك</p>
-  </div>
-  <div class="lucky-wheel-wrap">
-    <div class="lucky-pointer" aria-hidden="true"></div>
-    <div class="lucky-wheel" id="luckyWheel">
-      <div class="lucky-label l0"><b>PH950</b><span>50% خصم</span></div>
-      <div class="lucky-label l1"><b>YA55</b><span>30% خصم</span></div>
-      <div class="lucky-label l2"><b>FF70</b><span>20% خصم</span></div>
-      <div class="lucky-label l3"><b>BI14</b><span>10% خصم</span></div>
-      <div class="lucky-label l4"><b>44F</b><span>5% خصم</span></div>
-      <div class="lucky-label l5"><b>حظ أوفر</b><span>Better Luck Next Time</span></div>
-      <div class="lucky-center">LEVEL X</div>
-    </div>
-  </div>
-  <button type="button" class="lucky-spin" id="luckySpin">لف العجلة 🎯</button>
-  <div class="lucky-result" id="luckyResult" aria-live="polite">
-    <strong>جاهز؟</strong><span>اضغط «لف العجلة»</span>
-  </div>
-</section></div>
-
-
-  
-
 <div class="lx-tab" data-lx-tab="faq">
 <section id="faq" class="site-section" data-section="faq">
   <div class="lx-faq-wrap">
@@ -997,7 +949,7 @@ function jumpToBundle(term){
  const card=cards.find(c=>{const h=c.querySelector('h3'); return (h?h.textContent:c.innerText).toLowerCase().includes(wanted);}) || cards.find(c=>c.innerText.toLowerCase().includes(wanted));
  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:550});}
 }
-var LX_TABS=['games','plus','luckywheel','faq','contact'];
+var LX_TABS=['games','plus','faq','contact'];
 function lxNavOffset(){var h=document.querySelector('.header'),n=document.querySelector('.lx-main-nav');return (h?h.offsetHeight:0)+(n?n.offsetHeight:0)+8;}
 function showSection(which,opts){
  opts=opts||{};
@@ -1186,16 +1138,12 @@ initStoreProFeatures();renderPlus();renderCart();
     renderPrices(0);
     const input=document.getElementById('detailsCouponInput');
     const msg=document.getElementById('detailsCouponMsg');
-    const savedLuckyCode=(sessionStorage.getItem('levelXLuckyCode')||'').toUpperCase();
-    if(savedLuckyCode) input.value=savedLuckyCode;
     document.getElementById('applyDetailsCoupon').addEventListener('click',()=>{
       const code=(input.value||'').trim().toUpperCase();
       const codes={PH950:50,YA55:30,FF70:20,BI14:10,'44F':5};
-      const wonCode=(sessionStorage.getItem('levelXLuckyCode')||'').toUpperCase();
       if(!code){ renderPrices(0); msg.textContent='اكتب كود الخصم أولاً.'; msg.style.color='#ffb4b4'; return; }
-      if(!wonCode){ renderPrices(0); msg.textContent='لف عجلة الحظ أولاً للحصول على كود صالح.'; msg.style.color='#ffb4b4'; return; }
-      if(code===wonCode && codes[code]){ renderPrices(codes[code]); msg.textContent='تم قبول الكود الفائز وتطبيق الخصم '+codes[code]+'%.'; msg.style.color='#57e389'; }
-      else { renderPrices(0); msg.textContent='هذا الكود ليس الكود الذي فزت به في العجلة.'; msg.style.color='#ffb4b4'; }
+      if(codes[code]){ renderPrices(codes[code]); msg.textContent='تم تطبيق الخصم '+codes[code]+'%.'; msg.style.color='#57e389'; }
+      else { renderPrices(0); msg.textContent='كود غير صحيح.'; msg.style.color='#ffb4b4'; }
     });
     input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('applyDetailsCoupon').click()});
     modal.classList.add('show'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
@@ -1282,22 +1230,18 @@ initStoreProFeatures();renderPlus();renderCart();
 
     const input=document.getElementById('detailsCouponInput');
     const msg=document.getElementById('detailsCouponMsg');
-    const savedLuckyCode=(sessionStorage.getItem('levelXLuckyCode')||'').toUpperCase();
-    if(savedLuckyCode) input.value=savedLuckyCode;
 
     document.getElementById('applyDetailsCoupon').addEventListener('click',()=>{
       const code=(input.value||'').trim().toUpperCase();
       const codes={PH950:50,YA55:30,FF70:20,BI14:10,'44F':5};
-      const wonCode=(sessionStorage.getItem('levelXLuckyCode')||'').toUpperCase();
       if(!code){ renderPrices(0); msg.textContent='اكتب كود الخصم أولاً.'; msg.style.color='#ffb4b4'; return; }
-      if(!wonCode){ renderPrices(0); msg.textContent='لف عجلة الحظ أولاً للحصول على كود صالح.'; msg.style.color='#ffb4b4'; return; }
-      if(code===wonCode && codes[code]){
+      if(codes[code]){
         renderPrices(codes[code]);
-        msg.textContent='تم قبول الكود الفائز وتطبيق الخصم '+codes[code]+'%.';
+        msg.textContent='تم تطبيق الخصم '+codes[code]+'%.';
         msg.style.color='#57e389';
       }else{
         renderPrices(0);
-        msg.textContent='هذا الكود ليس الكود الذي فزت به في العجلة.';
+        msg.textContent='كود غير صحيح.';
         msg.style.color='#ffb4b4';
       }
     });
@@ -1348,73 +1292,6 @@ initStoreProFeatures();renderPlus();renderCart();
 #plusList.plus-games-grid .plus-detail-card .region{min-height:32px;}
 .plus-modal-details .details-price-row b{color:#ffffff;}
 </style>
-
-<style id="lucky-wheel-final-hide">
-/* Stable LEVEL X wheel: labels stay readable while the wheel spins */
-.lucky-wheel-section{display:none;min-height:560px;padding:18px 12px 40px;text-align:center;box-sizing:border-box;}
-.lucky-wheel-section.active{display:block!important;}
-.lucky-wheel-wrap{position:relative;width:min(88vw,390px);aspect-ratio:1;margin:18px auto 24px;overflow:visible;}
-.lucky-wheel{position:absolute;inset:0;border-radius:50%;border:8px solid #ffffff;background:conic-gradient(from -30deg,#ffffff 0 60deg,#101827 60deg 120deg,#d1d5db 120deg 180deg,#172033 180deg 240deg,#ffffff 240deg 300deg,#0f172a 300deg 360deg);box-shadow:0 0 0 4px #171a20,0 0 28px rgba(255,255,255,.18);transition:transform 4.2s cubic-bezier(.12,.72,.12,1);will-change:transform;}
-.lucky-label{position:absolute;z-index:2;width:30%;min-height:48px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;color:#fff;text-shadow:0 2px 4px #000;font-size:13px;font-weight:800;pointer-events:none;}
-.lucky-label b{font-size:17px;color:#fff}.l0{left:50%;top:15%}.l1{left:82%;top:34%}.l2{left:82%;top:66%}.l3{left:50%;top:85%}.l4{left:18%;top:66%}.l5{left:18%;top:34%}
-.lucky-center{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#070b14;border:5px solid #d1d5db;color:#fff;font-size:12px;font-weight:900;box-shadow:0 0 18px rgba(34,211,238,.28);}
-.lucky-pointer{position:absolute;z-index:20;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid #d1d5db;filter:drop-shadow(0 3px 4px #000)}
-.lucky-spin{position:relative;z-index:21;background:linear-gradient(135deg,#ffffff,#d1d5db);color:#fff;border:0;border-radius:15px;padding:15px 30px;font-size:19px;font-weight:900;cursor:pointer;min-width:220px;box-shadow:0 8px 24px rgba(34,211,238,.18)}
-.lucky-result{margin:18px auto 0;max-width:430px;padding:15px;border:1px solid #303746;background:#10131a;border-radius:15px}.lucky-result strong{display:block;color:#d1d5db;font-size:22px;margin-bottom:4px}.lucky-result span{color:#c4cad4}
-.lucky-wheel-section.wheel-finished .lucky-label{opacity:1!important;visibility:visible!important;}
-@media(max-width:430px){.lucky-wheel-wrap{width:min(86vw,350px)}.lucky-label{width:34%;font-size:11px}.lucky-label b{font-size:14px}.lucky-center{width:66px;height:66px;font-size:10px}.lucky-wheel{border-width:7px}.lucky-pointer{border-left-width:15px;border-right-width:15px;border-top-width:30px}}
-/* Equal-height cards in each row */
-.games-grid{align-items:stretch;}
-.games-grid .card{height:100%;display:flex;flex-direction:column;}
-.games-grid .card .info{display:flex;flex-direction:column;flex:1;}
-.games-grid .card .info .buy{margin-top:auto;}
-</style>
-<script id="lucky-wheel-script">
-(function(){
-  function initLuckyWheel(){
-    const wheel=document.getElementById('luckyWheel');
-    const spin=document.getElementById('luckySpin');
-    const result=document.getElementById('luckyResult');
-    const section=document.getElementById('luckywheel');
-    if(!wheel||!spin||!result||!section)return;
-    const outcomes=[
-      {name:'PH950',text:'50% خصم',weight:0},
-      {name:'YA55',text:'30% خصم',weight:0},
-      {name:'FF70',text:'20% خصم',weight:0},
-      {name:'BI14',text:'10% خصم',weight:0},
-      {name:'44F',text:'5% خصم',weight:100},
-      {name:'حظ أوفر',text:'Better Luck Next Time',weight:0}
-    ];
-    let rotation=0,busy=false;
-    const alreadyUsed=sessionStorage.getItem('levelXLuckyHasSpun')==='1';
-    if(alreadyUsed){
-      spin.disabled=true;
-      spin.textContent='تم استخدام اللفة ✓';
-      result.innerHTML='<strong>تم استخدام العجلة</strong><span>يمكنك إدخال كود الخصم في تفاصيل اللعبة.</span>';
-    }
-    spin.onclick=function(){
-      if(busy||spin.disabled)return;
-      busy=true; spin.disabled=true;
-      result.innerHTML='<strong>العجلة بتلف...</strong><span>بالتوفيق! 🎯</span>';
-      const selected=outcomes[4];
-      const index=4;
-      const target=(index*60)+30;
-      const current=((rotation%360)+360)%360;
-      const delta=(360-target-current+360)%360;
-      rotation += 360*5 + delta;
-      wheel.style.transform='rotate('+rotation+'deg)';
-      setTimeout(function(){
-        result.innerHTML='<strong>'+selected.name+'</strong><span>'+selected.text+'</span>';
-        sessionStorage.setItem('levelXLuckyCode',selected.name);
-        sessionStorage.setItem('levelXLuckyHasSpun','1');
-        spin.textContent='تم استخدام اللفة ✓';
-        busy=false;
-      },4300);
-    };
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLuckyWheel);else initLuckyWheel();
-})();
-</script>
 
 <style id="levelx-plus-image-uniformity">
 /* Uniform PS Plus artwork frames: same size, distinct Essential / Extra / Deluxe artwork */

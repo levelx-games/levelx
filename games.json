@@ -798,52 +798,52 @@
         {
           "size": "سنة",
           "kind": "Primary",
-          "price": 400
+          "price": 550
         },
         {
           "size": "سنة",
           "kind": "Secondary",
-          "price": 275
+          "price": 425
         },
         {
           "size": "10 شهور",
           "kind": "Primary",
-          "price": 350
+          "price": 500
         },
         {
           "size": "10 شهور",
           "kind": "Secondary",
+          "price": 450
+        },
+        {
+          "size": "3 شهور",
+          "kind": "Primary",
+          "price": 400
+        },
+        {
+          "size": "3 شهور",
+          "kind": "Secondary",
+          "price": 375
+        },
+        {
+          "size": "شهر",
+          "kind": "Primary",
           "price": 300
         },
         {
-          "size": "3 شهور",
+          "size": "شهر",
+          "kind": "Secondary",
+          "price": 275
+        },
+        {
+          "size": "أقل من شهر (10–25 يوم)",
           "kind": "Primary",
+          "price": 300
+        },
+        {
+          "size": "أقل من شهر (10–25 يوم)",
+          "kind": "Secondary",
           "price": 250
-        },
-        {
-          "size": "3 شهور",
-          "kind": "Secondary",
-          "price": 225
-        },
-        {
-          "size": "شهر",
-          "kind": "Primary",
-          "price": 150
-        },
-        {
-          "size": "شهر",
-          "kind": "Secondary",
-          "price": 125
-        },
-        {
-          "size": "أقل من شهر (10–25 يوم)",
-          "kind": "Primary",
-          "price": 150
-        },
-        {
-          "size": "أقل من شهر (10–25 يوم)",
-          "kind": "Secondary",
-          "price": 100
         }
       ]
     },
@@ -855,22 +855,22 @@
         {
           "size": "سنة",
           "kind": "Primary",
-          "price": 900
+          "price": 1050
         },
         {
           "size": "سنة",
           "kind": "Secondary",
-          "price": 920
+          "price": 1070
         },
         {
           "size": "3 شهور",
           "kind": "Primary",
-          "price": 520
+          "price": 670
         },
         {
           "size": "3 شهور",
           "kind": "Secondary",
-          "price": 520
+          "price": 670
         }
       ]
     },
@@ -882,26 +882,26 @@
         {
           "size": "سنة",
           "kind": "Primary",
-          "price": 1100
+          "price": 1250
         },
         {
           "size": "سنة",
           "kind": "Secondary",
-          "price": 1050
+          "price": 1200
         },
         {
           "size": "3 شهور",
           "kind": "Primary",
-          "price": 650
+          "price": 800
         },
         {
           "size": "3 شهور",
           "kind": "Secondary",
-          "price": 1000
+          "price": 1150
         }
       ]
     }
   ],
-  "plusVersion": 2,
-  "updated_at": 1796954108832
+  "plusVersion": 3,
+  "updated_at": 1796960117478
 }

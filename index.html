@@ -35,28 +35,29 @@
 /* 44px touch target without moving anything */
 .lx-f-install{position:relative}
 .lx-f-install:after{content:"";position:absolute;inset:-1px;border-radius:inherit}
-/* ================= gloss layer (v2: stronger, still static gradients only) ================= */
-/* red action buttons: brighter top sheen, tighter inner highlight, wider brand-red glow */
+/* ================= gloss layer (v3: obvious top sheen, bright edge, specular sweep) ================= */
+/* red action buttons: bright top sheen, tight inner highlight, wide brand-red glow */
 #gameDetailsModal .details-buy,.discount-coupon-row button{
-  background-image:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.14) 34%,rgba(255,255,255,.02) 58%,rgba(255,255,255,0) 72%);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.46),inset 0 -2px 0 rgba(0,0,0,.28),0 8px 22px rgba(229,9,20,.45),0 2px 6px rgba(229,9,20,.35);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 30%,rgba(255,255,255,.03) 55%,rgba(255,255,255,0) 74%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(0,0,0,.32),0 10px 26px rgba(229,9,20,.55),0 2px 8px rgba(229,9,20,.4);
   transition:box-shadow .18s ease,transform .12s ease,filter .18s ease}
 #gameDetailsModal .details-buy:hover,.discount-coupon-row button:hover{
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.3),0 10px 28px rgba(229,9,20,.55),0 2px 8px rgba(229,9,20,.42)}
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.34),0 12px 32px rgba(229,9,20,.62),0 2px 10px rgba(229,9,20,.46)}
 #gameDetailsModal .details-buy:active,.discount-coupon-row button:active{
   transform:translateY(1px);filter:brightness(.94);
-  box-shadow:inset 0 3px 8px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.26),0 4px 12px rgba(229,9,20,.3)}
-/* cards: brighter top edge highlight + a clear sheen band across the top of the cover */
+  box-shadow:inset 0 3px 9px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(229,9,20,.34)}
+/* cards: bright top edge, inner sheen, and a diagonal specular sweep over the cover */
 #products.grid .card{
-  background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 18%,rgba(255,255,255,0) 40%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 2px 10px rgba(255,255,255,.05),0 6px 18px rgba(0,0,0,.4)}
-#products.grid .card .cover{position:relative}
-#products.grid .card .cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 46%)}
-/* header, active tab, PS Plus mark: brighter halo, same palette */
-.header{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.6)}
-.lx-nav-item.active{box-shadow:0 6px 26px rgba(255,255,255,.30),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(0,0,0,.06)}
-.psplus-title{text-shadow:0 0 22px rgba(255,255,255,.38),0 0 46px rgba(255,255,255,.14)}
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 15%,rgba(255,255,255,0) 38%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 1px 0 0 rgba(255,255,255,.12),inset 0 3px 16px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.45)}
+#products.grid .card .cover:not(.lx-nocover)::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 9%,rgba(255,255,255,0) 38%),
+    linear-gradient(112deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.12) 16%,rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 44%)}
+/* header, active tab, PS Plus title: brighter halo, same palette */
+.header{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.20),0 10px 30px rgba(0,0,0,.6)}
+.lx-nav-item.active{box-shadow:0 8px 30px rgba(255,255,255,.45),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.06)}
+.psplus-title{text-shadow:0 0 20px rgba(255,255,255,.5),0 0 48px rgba(255,255,255,.22)}
 </style>
 
 <link rel="manifest" href="manifest.json">

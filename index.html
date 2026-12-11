@@ -152,8 +152,8 @@
   },2500);
   var vi=document.getElementById('voiceIntro');
   if(vi){
-    vi.addEventListener('animationend',function(){ releaseLock(); vi.style.display='none'; });
-    vi.addEventListener('transitionend',function(e){ if(e.propertyName==='opacity') vi.style.display='none'; });
+    vi.addEventListener('animationend',function(e){ if(e.target!==vi||e.animationName!=='lxSplashAuto') return; releaseLock(); vi.style.display='none'; });
+    vi.addEventListener('transitionend',function(e){ if(e.target!==vi||e.propertyName!=='opacity') return; vi.style.display='none'; });
   }
   setTimeout(releaseLock,15000);
   window.addEventListener("load",function(){ setTimeout(window.lxHideIntro,600); });

@@ -555,15 +555,15 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 250
+          "price": 400
         },
         {
           "label": "PS4 Primary",
-          "price": 250
+          "price": 400
         },
         {
           "label": "Secondary",
-          "price": 150
+          "price": 300
         }
       ],
       "badge": "",
@@ -577,15 +577,15 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 300
+          "price": 450
         },
         {
           "label": "PS4 Primary",
-          "price": 175
+          "price": 325
         },
         {
           "label": "Secondary",
-          "price": 150
+          "price": 300
         }
       ],
       "badge": "",
@@ -601,15 +601,15 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 150
+          "price": 300
         },
         {
           "label": "PS4 Primary",
-          "price": 150
+          "price": 300
         },
         {
           "label": "Secondary",
-          "price": 100
+          "price": 250
         }
       ],
       "badge": "",
@@ -623,15 +623,15 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 200
+          "price": 350
         },
         {
           "label": "PS4 Primary",
-          "price": 50
+          "price": 200
         },
         {
           "label": "Secondary",
-          "price": 50
+          "price": 200
         }
       ],
       "badge": "",
@@ -645,11 +645,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 2200
+          "price": 2350
         },
         {
           "label": "Secondary",
-          "price": 850
+          "price": 1000
         }
       ],
       "badge": "",
@@ -665,11 +665,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 950
+          "price": 1100
         },
         {
           "label": "Secondary",
-          "price": 750
+          "price": 900
         }
       ],
       "badge": "",
@@ -683,7 +683,7 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 1250
+          "price": 1400
         }
       ],
       "badge": "",
@@ -697,11 +697,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 750
+          "price": 900
         },
         {
           "label": "Secondary",
-          "price": 500
+          "price": 650
         }
       ],
       "badge": "",
@@ -717,11 +717,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 800
+          "price": 950
         },
         {
           "label": "Secondary",
-          "price": 600
+          "price": 750
         }
       ],
       "badge": "",
@@ -735,15 +735,15 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 150
+          "price": 300
         },
         {
           "label": "PS4 Primary",
-          "price": 150
+          "price": 300
         },
         {
           "label": "Secondary",
-          "price": 75
+          "price": 225
         }
       ],
       "badge": "",
@@ -757,11 +757,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 650
+          "price": 800
         },
         {
           "label": "Secondary",
-          "price": 450
+          "price": 600
         }
       ],
       "badge": "",
@@ -777,11 +777,11 @@
       "editions": [
         {
           "label": "PS5 Primary",
-          "price": 1250
+          "price": 1400
         },
         {
           "label": "Secondary",
-          "price": 950
+          "price": 1100
         }
       ],
       "badge": "",
@@ -903,5 +903,5 @@
     }
   ],
   "plusVersion": 2,
-  "updated_at": 1796953732971
+  "updated_at": 1796954108832
 }

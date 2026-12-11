@@ -1937,14 +1937,11 @@ initStoreProFeatures();renderPlus();renderCart();
     /* prices live only inside the details sheet, so the card carries one action */
     if(det) det.textContent='التفاصيل';
 
-    /* tapping the poster or the title opens the details, same as the button */
-    var open=function(e){
-      if(e.target.closest('a,button')) return;
-      if(window.lxOpenDetails){ e.preventDefault(); window.lxOpenDetails(card); }
-    };
+    /* the تفاصيل button is the only way into the details sheet: the poster and
+       the title are passive, so a tap on them opens nothing and shows no cue */
     var cov=card.querySelector('.cover'), h3=card.querySelector('h3');
-    if(cov){ cov.addEventListener('click',open); cov.style.cursor='pointer'; }
-    if(h3){ h3.addEventListener('click',open); h3.style.cursor='pointer'; }
+    if(cov){ cov.style.cursor=''; cov.removeAttribute('role'); cov.removeAttribute('tabindex'); }
+    if(h3){ h3.style.cursor=''; }
   }
 
   function markCovers(){

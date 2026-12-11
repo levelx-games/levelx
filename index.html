@@ -2002,6 +2002,300 @@ input#search.search::placeholder{color:var(--m-dim)!important}
 .btn.primary,.primary{background:var(--m-accent)!important;border-color:var(--m-accent)!important;color:#fff!important;box-shadow:none!important}
 
 </style>
+<style id="lxh-css">
+#lxhFab{position:fixed;left:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9400;display:none;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;background:#0b1220;border:1px solid #24344d;color:#e5e7eb;font:900 12.5px/1 inherit;box-shadow:0 10px 24px rgba(0,0,0,.55);cursor:pointer}
+#lxhFab.on{display:inline-flex}
+#lxhFab .lxh-i{font-size:21px;line-height:1}
+#lxhFab:active{transform:scale(.98)}
+#lxhPanel{position:fixed;left:8px;right:8px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:9600;max-height:min(72vh,560px);display:none;flex-direction:column;background:#0b1220;border:1px solid #24344d;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.62);overflow:hidden;direction:rtl}
+#lxhPanel.open{display:flex}
+#lxhPanel [hidden]{display:none!important}
+#lxhPanel .lxh-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #1b2739;background:#0e1626;flex:none}
+#lxhPanel .lxh-ht{flex:1 1 auto;min-width:0}
+#lxhPanel .lxh-title{font-size:13px;font-weight:900;color:#fff}
+#lxhPanel .lxh-sub{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#8d9bb0}
+#lxhPanel .lxh-x{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #24344d;background:#121a29;color:#aeb9c9;font-size:17px;line-height:1;font-weight:900;cursor:pointer}
+#lxhPanel .lxh-hidebtn{flex:none;min-height:34px;padding:0 4px;border:0;background:transparent;color:#5f6b7d;font:800 10.5px/1 inherit;cursor:pointer;text-decoration:underline}
+#lxhPanel .lxh-chips{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:9px 10px;border-bottom:1px solid #1b2739;flex:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#lxhPanel .lxh-chips::-webkit-scrollbar{display:none}
+#lxhPanel .lxh-chip{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #26364f;background:#121a29;color:#cfd6e2;font:800 11.5px/1 inherit;white-space:nowrap;cursor:pointer}
+#lxhPanel .lxh-chip:active{background:#1b2739}
+#lxhPanel .lxh-thread{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+#lxhPanel .lxh-m{max-width:84%;padding:9px 11px;border-radius:14px;font-size:12.5px;line-height:1.7;text-align:right;direction:rtl}
+#lxhPanel .lxh-m p{margin:0 0 7px}
+#lxhPanel .lxh-m p:last-child{margin-bottom:0}
+#lxhPanel .lxh-m b{color:#fff}
+#lxhPanel .lxh-bot{align-self:flex-start;background:#121a29;border:1px solid #26364f;color:#cfd6e2;border-bottom-right-radius:5px}
+#lxhPanel .lxh-me{align-self:flex-end;background:rgba(229,9,20,.14);border:1px solid rgba(229,9,20,.34);color:#f3dede;border-bottom-left-radius:5px}
+#lxhPanel .lxh-wa{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(180deg,#2ee06f,#1eb85a);color:#04301b;font:900 12px/1 inherit;cursor:pointer}
+#lxhPanel .lxh-typing{align-self:flex-start;background:#121a29;border:1px solid #26364f;border-radius:14px;border-bottom-right-radius:5px;padding:11px 13px;display:flex;gap:5px}
+#lxhPanel .lxh-typing i{width:6px;height:6px;border-radius:50%;background:#8d9bb0;display:block;animation:lxhDot 1.1s infinite ease-in-out}
+#lxhPanel .lxh-typing i:nth-child(2){animation-delay:.16s}
+#lxhPanel .lxh-typing i:nth-child(3){animation-delay:.32s}
+@keyframes lxhDot{0%,70%,100%{opacity:.25;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+#lxhPanel .lxh-form{display:flex;align-items:center;gap:7px;padding:8px;border-top:1px solid #1b2739;background:#0e1626;flex:none}
+#lxhPanel .lxh-in{flex:1 1 auto;min-width:0;min-height:42px;padding:0 12px;border-radius:11px;border:1px solid #26364f;background:#121a29;color:#e5e7eb;font:800 12.5px/1.3 inherit;direction:rtl}
+#lxhPanel .lxh-in::placeholder{color:#6b7789;font-weight:700}
+#lxhPanel .lxh-in:focus{outline:none;border-color:#e50914;box-shadow:0 0 0 2px rgba(229,9,20,.18)}
+#lxhPanel .lxh-send{flex:none;min-height:42px;padding:0 15px;border-radius:11px;border:0;background:#e50914;color:#fff;font:900 12.5px/1 inherit;cursor:pointer}
+#lxhPanel .lxh-send:active{transform:scale(.98)}
+</style>
+<button id="lxhFab" class="on" type="button" aria-label="مساعد LEVEL X" aria-expanded="false" aria-controls="lxhPanel"><span class="lxh-i" aria-hidden="true">💬</span></button>
+<div id="lxhPanel" role="dialog" aria-labelledby="lxhTitle" aria-modal="false">
+  <div class="lxh-head">
+    <div class="lxh-ht"><span class="lxh-title" id="lxhTitle">مساعد LEVEL X</span><span class="lxh-sub">أسئلة سريعة أو اكتب سؤالك</span></div>
+    <button class="lxh-hidebtn" type="button">إخفاء الزرار</button>
+    <button class="lxh-x" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div class="lxh-chips" id="lxhChips"></div>
+  <div class="lxh-thread" id="lxhThread" aria-live="polite"></div>
+  <form class="lxh-form" id="lxhForm" autocomplete="off">
+    <input class="lxh-in" id="lxhIn" type="text" placeholder="اكتب سؤالك هنا..." enterkeyhint="send" aria-label="اكتب سؤالك">
+    <button class="lxh-send" type="submit">إرسال</button>
+  </form>
+</div>
+<script id="lxh-js">
+(function(){
+  'use strict';
+  var WA='201285549170', HID='lxh_hidden_v1';
+  var fab=document.getElementById('lxhFab'), panel=document.getElementById('lxhPanel');
+  var chipsBox=document.getElementById('lxhChips'), thread=document.getElementById('lxhThread');
+  var form=document.getElementById('lxhForm'), input=document.getElementById('lxhIn');
+  if(!fab||!panel||!form) return;
+
+  function money(n){ return Number(n).toLocaleString('en-US',{maximumFractionDigits:0})+' EGP'; }
+  function cat(){ try{ return (window.lxStore&&window.lxStore.get)?window.lxStore.get():null; }catch(e){ return null; } }
+  function cheapest(){
+    var d=cat()||{}, g=null, p=null;
+    (d.games||[]).forEach(function(x){ (x.editions||[]).forEach(function(e){ var v=Number(e.price); if(isFinite(v)&&v>0&&(g===null||v<g)) g=v; }); });
+    (d.plus||[]).forEach(function(grp){ (grp.rows||[]).forEach(function(r){ var v=Number(r.price); if(isFinite(v)&&v>0&&(p===null||v<p)) p=v; }); });
+    return {g:g,p:p};
+  }
+  function hasCart(){ try{ return typeof cart!=='undefined' && cart && cart.length>0; }catch(e){ return false; } }
+  function waLabel(){ return hasCart()?'ابعتها على واتساب مع طلبك 💬':'اسأل على واتساب 💬'; }
+  function goWa(text){
+    if(hasCart() && typeof window.checkout==='function'){ window.checkout(); return; }
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text||'عندي سؤال'),'_blank','noopener');
+  }
+
+  /* ---------- Arabic normalisation + matching ---------- */
+  function norm(s){
+    return String(s||'').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A').replace(/\u0626/g,'\u064A')
+      .replace(/\u0624/g,'\u0648').replace(/\u0629/g,'\u0647')
+      .replace(/[^\p{L}\p{N}]+/gu,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  var TOPICS=[
+    { k:'price', w:['سعر','اسعار','بكام','كام','فلوس','دفع','فودافون','انستا','انستاباي','تحويل','بنكي','بنك','جنيه','فيزا','كارد','ماستر','price','cost','payment','pay'],
+      a:function(){
+        var c=cheapest(), s='<p>كل الأسعار بالجنيه المصري، وتقدر تغيّر العملة من فوق لو عايز تشوف السعر بعملة تانية.</p>';
+        if(c.g||c.p){ s+='<p>أرخص حاجة عندنا دلوقتي: '+(c.g?'لعبة بـ '+money(c.g):'')+(c.g&&c.p?' و':'')+(c.p?'اشتراك بلس بـ '+money(c.p):'')+'.</p>'; }
+        s+='<p><b>الدفع:</b> فودافون كاش • انستا باي • تحويل بنكي — أكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</p>';
+        return s;
+      } },
+    { k:'delivery', w:['تسليم','بيوصل','هيوصل','يوصل','وصل','بياخد','هياخد','ياخد','تاخد','وقت','امتي','دقيقه','دقايق','35','تفعيل','مده','activation','delivery'],
+      a:function(){
+        return '<p>عادةً خلال <b>35 دقيقة</b> من تأكيد الطلب على واتساب.</p><p>بعد ما نتأكد من الطلب بنبعتلك التفعيل، وبنمشي معاك خطوة بخطوة لحد ما اللعبة تشتغل على جهازك.</p>';
+      } },
+    { k:'account', w:['primary','secondary','برايمري','سكندري','سكاندري','الحساب','حساب','فرق','الفرق','نوعين','نوع'],
+      a:function(){
+        return '<p><b>Primary:</b> سجّل الدخول إلى الحساب المقدم، فعّله كحساب أساسي/مشاركة جهاز، وبعدها العب من حسابك الشخصي.</p>'
+             + '<p><b>Secondary:</b> سجّل الدخول إلى الحساب المقدم، ويجب أن تكون متصلًا بالإنترنت أثناء اللعب من هذا الحساب.</p>'
+             + '<p>تفاصيل Primary وSecondary والأسعار بتظهر قبل ما تضيف أي منتج للسلة.</p>';
+      } },
+    { k:'warranty', w:['ضمان','ضمانه','مضمون','مشتغلتش','مش شغال','مش بيشتغل','عطل','باظ','مشكله','مشاكل','استبدال','تبديل','guarantee','warranty'],
+      a:function(){
+        return '<p><b>ضمان التفعيل:</b> مساعدة مباشرة لو حصلت مشكلة في خطوات التفعيل حسب نوع المنتج.</p>'
+             + '<p>ولو اللعبة مشتغلتش عندك، كلّمنا على واتساب على <b>01285549170</b> وقولنا إيه اللي حصل بالظبط. بنحاول نحل المشكلة معاك، ولو مش اتحلت بنستبدلك اللعبة.</p>';
+      } },
+    { k:'order', w:['ازاي','اطلب','طلب','طلبات','اشتري','شراء','اضيف','السله','سله','order','buy','خطوات','ازاى','اشتغل'],
+      a:function(){
+        return '<p>من تاب <b>الألعاب</b> اختار اللعبة، أو من <b>اشتراكات بلس</b> اختار الاشتراك.</p>'
+             + '<p>دوس <b>التفاصيل</b> تشوف النسخ والأسعار، بعدها <b>أضف للسلة</b>، وفي الآخر <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي وبنرد عليك نأكد الطلب.</p>';
+      } },
+    { k:'refund', w:['استرجاع','ارجاع','استرداد','ارجع','فلوسي','مرتجع','رجوع','refund'],
+      a:function(){
+        return '<p>مفيش على الموقع أي كلام عن الاسترجاع، فمش هخمّن وأقولك حاجة مش مكتوبة عندنا.</p>'
+             + '<p>مش متأكد، اسألني على واتساب وأنا أقولك بالظبط.</p>';
+      } },
+    { k:'greet', w:['سلام','اهلا','مرحبا','هاي','hi','hello','صباح','مساء','ازيك','عامل ايه'],
+      a:function(){ return '<p>أهلاً 👋 أنا مساعد LEVEL X. اسألني عن السعر، التسليم، الضمان، أو إزاي تطلب.</p>'; } },
+    { k:'thanks', w:['شكرا','تسلم','ميرسي','thanks','thank'],
+      a:function(){ return '<p>تحت أمرك 🙌 لو عندك سؤال تاني اسألني، أو كلّمنا على واتساب.</p>'; } }
+  ];
+  function scoreTopic(q, t){
+    var s=0;
+    for(var i=0;i<t.w.length;i++){ var w=norm(t.w[i]); if(w && q.indexOf(w)>=0) s+=w.length; }
+    return s;
+  }
+  var ALIAS=[
+    {key:'spider',w:['سبايدر','سبايدرمان','سبيدرمان','سبايدر مان','spider','سبايدرمان 2']},
+    {key:'red dead',w:['ريد ديد','ريديمبشن','رد ديد','red dead','rdr']},
+    {key:'grand theft',w:['gta','جاتا','جي تي ايه','جراند ثيفت','جراند','grand theft']},
+    {key:'assassin',w:['اساسن','اساسين','اساسنز','اساسينز','assassin','كريد']},
+    {key:'tsushima',w:['تسوشيما','tsushima']},
+    {key:'god of war',w:['جود اوف وور','جود اوف وار','جو اوف وور','god of war']},
+    {key:'wwe',w:['wwe','دبليو دبليو']},
+    {key:'way out',w:['ايه وي اوت','a way out','وي اوت']},
+    {key:'devil may cry',w:['ديفل ماي كراي','ديفل','devil may cry','dmc']},
+    {key:'metro',w:['مترو','metro']},
+    {key:'uncharted',w:['انشارتد','uncharted']},
+    {key:'crash',w:['كراش','crash']},
+    {key:'last of us',w:['لاست اوف اس','لاست','last of us']},
+    {key:'yotei',w:['يوتي','yotei','يوتاي']},
+    {key:'call of duty',w:['كول اوف ديوتي','كول اوف ديوتى','call of duty','cod']},
+    {key:'phantom blade',w:['فانتوم بليد','phantom blade']},
+    {key:'naruto',w:['ناروتو','naruto']},
+    {key:'overcooked',w:['اوفر كوكد','اوفركوكد','overcooked']},
+    {key:'crew',w:['ذا كرو','كريو','the crew','crew']},
+    {key:'silent hill',w:['سايلنت هيل','silent hill']},
+    {key:'ea sports fc',w:['فيفا','fifa','fc 27','fc27','fc 26','fc26','fc']},
+    {key:'infamous',w:['انفيموس','infamous']},
+    {key:'spyro',w:['سبايرو','spyro']},
+    {key:'injustice',w:['انجاستس','injustice']},
+    {key:'unravel',w:['انرافل','unravel']},
+    {key:'onimusha',w:['اونيموشا','onimusha']},
+    {key:'reanimal',w:['ري انيمال','reanimal']},
+    {key:'black myth',w:['بلاك ميث','black myth','ووكونج','wukong']},
+    {key:'tekken',w:['تيكن','tekken']},
+    {key:'beamng',w:['بيم ان جي','beamng','بيمنج']},
+    {key:'mortal kombat',w:['مورتال كومبات','مورتال','mortal kombat']}
+  ];
+  var STOP=['the','and','edition','deluxe','standard','ultimate','remake','bundle','director','part','all','you','can','eat','game','lost','legacy','first','light','sword','saga','modern','warfare','racing','nitro','fueled','team','new','way','out','cut','collection','trilogy','remastered','directors'];
+  function matchGame(q){
+    var d=cat(), best=null, bestScore=0;
+    (d&&d.games||[]).forEach(function(g){
+      var t=norm(g.title), s=0;
+      t.split(' ').forEach(function(w){
+        if(w.length>=3 && STOP.indexOf(w)<0 && q.indexOf(w)>=0) s+=w.length;
+      });
+      ALIAS.forEach(function(a){
+        if(t.indexOf(a.key)<0) return;
+        a.w.forEach(function(w){ var n=norm(w); if(n && q.indexOf(n)>=0) s+=n.length+1; });
+      });
+      (t.match(/\d+/g)||[]).forEach(function(n){
+        if(new RegExp('(^|\\s)'+n+'(\\s|$)').test(q)) s+=3;
+      });
+      var ROM={vi:6,iii:3,ii:2,v:5};
+      Object.keys(ROM).forEach(function(r){
+        if(t.split(' ').indexOf(r)>=0 && new RegExp('(^|\\s)'+ROM[r]+'(\\s|$)').test(q)) s+=3;
+      });
+      if(s>bestScore){ bestScore=s; best=g; }
+    });
+    return bestScore>=3?best:null;
+  }
+  function gameAnswer(g){
+    var eds=(g.editions||[]).filter(function(e){ return e && e.label && isFinite(Number(e.price)); });
+    var rows=eds.map(function(e){ return '<b>'+e.label+'</b> — '+money(e.price); }).join('<br>');
+    return '<p><b>'+g.title+'</b></p><p>'+(rows||'السعر بيظهر في تاب الألعاب.')+'</p><p>التفاصيل كاملة في تاب الألعاب، والأسعار بتظهر قبل الإضافة للسلة.</p>';
+  }
+  function plusAnswer(){
+    var d=cat(), grp=(d&&d.plus&&d.plus[0])||null;
+    if(!grp) return '<p>اشتراكات بلس موجودة في تاب اشتراكات بلس، والأسعار بتظهر قبل الإضافة للسلة.</p>';
+    var rows=(grp.rows||[]).slice(0,4).map(function(r){ return '<b>'+r.size+' '+r.kind+'</b> — '+money(r.price); }).join('<br>');
+    return '<p><b>'+grp.title+'</b></p><p>'+rows+'</p><p>القائمة الكاملة بكل المدد في تاب اشتراكات بلس.</p>';
+  }
+  function answer(text){
+    var q=norm(text);
+    if(/\u0628\u0644\u0633|plus/.test(q)) return {html:plusAnswer(), wa:text};
+    var best=null, bestScore=0;
+    TOPICS.forEach(function(t){ var s=scoreTopic(q,t); if(s>bestScore){ bestScore=s; best=t; } });
+    var game=matchGame(q);
+    var keepTopic = best && ['refund','warranty','delivery','account'].indexOf(best.k)>=0;
+    if(game && !keepTopic && (!best || bestScore<14)) return {html:gameAnswer(game), wa:text};
+    if(best && bestScore>=3) return {html:best.a(), wa:text};
+    if(game) return {html:gameAnswer(game), wa:text};
+    return {html:'<p>مش متأكد من الإجابة، ومش هخمّن.</p><p>اسألني على واتساب وأنا أقولك بالظبط.</p>', wa:text, fb:true};
+  }
+
+  /* ---------- thread ---------- */
+  var lastUser='';
+  function bubble(html, mine, withWa){
+    var el=document.createElement('div');
+    el.className='lxh-m '+(mine?'lxh-me':'lxh-bot');
+    el.innerHTML=html;
+    if(withWa){
+      var b=document.createElement('button');
+      b.type='button'; b.className='lxh-wa'; b.textContent=waLabel();
+      b.addEventListener('click',function(){ goWa(lastUser); });
+      el.appendChild(b);
+    }
+    thread.appendChild(el);
+    thread.scrollTop=thread.scrollHeight;
+    return el;
+  }
+  function typing(){
+    var el=document.createElement('div');
+    el.className='lxh-typing'; el.id='lxhTyping';
+    el.innerHTML='<i></i><i></i><i></i>';
+    thread.appendChild(el); thread.scrollTop=thread.scrollHeight;
+    return el;
+  }
+  function reply(text){
+    lastUser=text;
+    bubble(esc(text), true, false);
+    var t=typing();
+    setTimeout(function(){
+      var a=answer(text);
+      if(t && t.parentNode) t.parentNode.removeChild(t);
+      bubble(a.html, false, true);
+    }, 650);
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  var CHIPS=['السعر والدفع','التسليم بياخد قد إيه','الحساب Primary ولا Secondary','في ضمان؟','إزاي أطلب؟','في استرجاع فلوس؟'];
+  CHIPS.forEach(function(t){
+    var b=document.createElement('button');
+    b.type='button'; b.className='lxh-chip'; b.textContent=t;
+    b.addEventListener('click',function(){ reply(t); });
+    chipsBox.appendChild(b);
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=(input.value||'').trim();
+    if(!v) return;
+    input.value=''; input.blur();
+    reply(v);
+  });
+
+  /* ---------- open / close ---------- */
+  var greeted=false;
+  function openPanel(){
+    panel.classList.add('open'); fab.setAttribute('aria-expanded','true');
+    if(!greeted){
+      greeted=true;
+      bubble('<p>أهلاً 👋 أنا مساعد LEVEL X. اختار سؤال من فوق أو اكتب سؤالك هنا.</p>', false, false);
+    }
+    setTimeout(function(){ thread.scrollTop=thread.scrollHeight; },0);
+  }
+  function closePanel(){ panel.classList.remove('open'); fab.setAttribute('aria-expanded','false'); }
+  function hideForSession(){ try{ sessionStorage.setItem(HID,'1'); }catch(e){} closePanel(); fab.classList.remove('on'); }
+
+  fab.addEventListener('click',function(){ if(panel.classList.contains('open')) closePanel(); else openPanel(); });
+  panel.querySelector('.lxh-x').addEventListener('click',closePanel);
+  panel.querySelector('.lxh-hidebtn').addEventListener('click',hideForSession);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePanel(); });
+
+  /* keep the composer above the phone keyboard */
+  if(window.visualViewport){
+    var vv=window.visualViewport;
+    var fit=function(){
+      var gap=Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      var base=(window.innerHeight<620)?8:140;
+      panel.style.bottom=(gap+base)+'px';
+    };
+    vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit);
+  }
+
+  var hidden=false; try{ hidden=sessionStorage.getItem(HID)==='1'; }catch(e){}
+  fab.classList.toggle('on',!hidden);
+})();
+</script>
+
 </body>
 </html>
 

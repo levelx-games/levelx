@@ -191,7 +191,6 @@
 <div class="lx-tab" data-lx-tab="faq">
 <section id="faq" class="site-section" data-section="faq">
   <div class="lx-faq-wrap">
-    <div class="lx-eyebrow"><span>FAQ</span></div>
     <h2 class="lx-faq-title">أسئلة شائعة</h2>
     <p class="lx-faq-sub">أكتر حاجات بتتسأل قبل الطلب. لو سؤالك مش هنا، كلّمنا على واتساب.</p>
     <details open><summary>إزاي أطلب لعبة أو اشتراك؟</summary><div class="lx-faq-a">من تاب <b>الألعاب</b> اختار اللعبة، أو من <b>اشتراكات بلس</b> اختار الاشتراك. دوس <b>التفاصيل</b> تشوف النسخ والأسعار، بعدها <b>أضف للسلة</b>، وفي الآخر <b>إرسال ملخص الطلب على واتساب</b>. الرسالة بتوصلنا وفيها الألعاب والإجمالي وبنرد عليك نأكد الطلب. وبنستقبل الدفع بفودافون كاش أو انستا باي أو تحويل بنكي، وأكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div></details>
@@ -207,7 +206,6 @@
 <div class="lx-tab" data-lx-tab="contact">
 <section id="contact" class="whatsapp-contact-section site-section" data-section="contact">
   <div class="whatsapp-contact-head">
-    <div class="lx-eyebrow"><span>WhatsApp orders</span></div>
     <h2>💬 اطلب وتواصل معنا</h2>
     <p>كل خطوات الطلب والدفع والتفعيل تتم بالتنسيق معك عبر واتساب.</p>
   </div>
@@ -431,7 +429,6 @@
 
 <div class="lx-tab" data-lx-tab="plus">
 <section id="plus" class="plus-section site-section" data-section="plus">
-    <div class="lx-eyebrow lx-eyebrow-c"><span>Subscriptions</span></div>
     <h2 class="psplus-title">☆ PlayStation Plus</h2>
     <p class="psplus-note">أسعار PS Plus — Primary و Secondary. التفعيل خلال 35 دقيقة.</p>
     <div class="lx-pay-strip">💳 الدفع: <b>فودافون كاش</b> • <b>انستا باي</b> • <b>تحويل بنكي</b> — أكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div>
@@ -1859,58 +1856,6 @@ initStoreProFeatures();renderPlus();renderCart();
 })();
 </script>
 <script id="lx-nav-offset-script">(function(){function s(){var h=document.querySelector('.header');var v=((h?h.offsetHeight:67)+0)+'px';document.documentElement.style.setProperty('--lx-hh',v);}s();window.addEventListener('resize',s);window.addEventListener('load',s);setTimeout(s,600);try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}window.addEventListener('load',function(){try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}});})();</script>
-<style id="lx-editorial">
-/* ===== editorial rhythm pass: one type scale, hairline rules, calmer blocks =====
-   Structure/spacing/type only. No prices, no cart, no cards, no functional change. */
-:root{--lx-rule:rgba(255,255,255,.09);--lx-rule-2:rgba(255,255,255,.16)}
-.lx-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#7d8a9c;line-height:1}
-.lx-eyebrow>span{white-space:nowrap}
-.lx-eyebrow::after{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
-.lx-eyebrow-c{justify-content:center}
-.lx-eyebrow-c::before{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
-.whatsapp-contact-head .lx-eyebrow{justify-content:center}
-.whatsapp-contact-head .lx-eyebrow::before{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
-/* one heading scale for every section title */
-#faq .lx-faq-title,.whatsapp-contact-head h2,.psplus-title{font-size:clamp(25px,6.9vw,31px)!important;line-height:1.3!important;letter-spacing:0!important;font-weight:900!important;margin:0 0 8px!important;text-shadow:none!important}
-#faq .lx-faq-sub,.whatsapp-contact-head p,.psplus-note{font-size:13px!important;line-height:1.85!important;color:#93a0b3!important;max-width:50ch;margin:0 auto 20px!important}
-#faq .lx-faq-sub{max-width:44ch!important}
-/* section rhythm */
-#faq.site-section,#contact.site-section,#plus.site-section{padding:26px 0 30px!important;margin-top:0!important}
-#faq.site-section .lx-faq-wrap{margin:0 auto!important;padding:0 2px!important;max-width:640px!important;counter-reset:lxf}
-/* FAQ: numbered hairline rows instead of six boxes */
-#faq details{counter-increment:lxf;background:transparent!important;border:0!important;border-top:1px solid var(--lx-rule)!important;border-radius:0!important;margin:0!important;overflow:visible!important;box-shadow:none!important}
-#faq details:last-of-type{border-bottom:1px solid var(--lx-rule)!important}
-#faq details[open]{border-top-color:var(--lx-rule-2)!important}
-#faq summary{position:relative!important;padding:15px 36px 15px 28px!important;font-size:13.5px!important;font-weight:800!important;line-height:1.55!important;color:#eef1f5!important}
-#faq summary::before{content:counter(lxf,decimal-leading-zero);left:auto!important;right:0!important;top:16px!important;font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;color:#5f6d80!important;font-variant-numeric:tabular-nums}
-#faq details[open] summary::before{content:counter(lxf,decimal-leading-zero)!important;color:#e50914!important}
-#faq summary::after{content:"+";position:absolute;left:2px;top:14px;font-size:15px;font-weight:700;color:#8d9bb0;line-height:1.2}
-#faq details[open] summary::after{content:"\2212";color:#e50914}
-#faq .lx-faq-a{padding:0 36px 16px 28px!important;font-size:12.5px!important;line-height:1.85!important;color:#aeb9c9!important}
-/* contact: one calm list instead of a card inside a card */
-.whatsapp-contact-section{padding:26px 0 30px!important;margin-top:0!important}
-.whatsapp-contact-head{margin-bottom:16px!important}
-.wa-main-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
-.wa-main-badge{justify-content:flex-start!important;gap:8px!important;font-size:11.5px!important;font-weight:800!important;letter-spacing:normal!important;text-transform:none!important;color:#6fd79b!important;margin:0 0 4px!important;padding:0!important}
-.wa-actions-grid{gap:0!important;border-top:1px solid var(--lx-rule);background:transparent!important}
-.wa-action{background:transparent!important;border:0!important;border-bottom:1px solid var(--lx-rule)!important;border-radius:0!important;box-shadow:none!important;min-height:60px!important;padding:12px 2px!important;gap:12px!important}
-.wa-action:hover{background:rgba(37,211,102,.05)!important;transform:none!important;border-color:var(--lx-rule)!important}
-.wa-action .wa-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:10px!important;background:rgba(37,211,102,.13)!important;color:#5ee08a!important;border:0!important;font-size:16px!important}
-.wa-action strong{font-size:13.5px!important;margin-bottom:2px!important}
-.wa-action span{font-size:10.5px!important;color:#8b98a9!important;line-height:1.5!important}
-.wa-direct{margin-top:18px!important;border-radius:11px!important;min-height:46px!important;font-size:13px!important;background:linear-gradient(180deg,#2ee06f,#1eb85a)!important;color:#04301b!important;border:0!important}
-.wa-note{margin-top:12px!important;font-size:10.5px!important;color:#6f7d90!important;text-align:right!important;line-height:1.7!important}
-.store-trust-grid{gap:0!important;margin-top:24px!important;border-top:1px solid var(--lx-rule)}
-.store-trust-card{background:transparent!important;border:0!important;border-bottom:1px solid var(--lx-rule)!important;border-radius:0!important;box-shadow:none!important;padding:13px 2px!important;text-align:right!important;display:flex!important;gap:10px!important;align-items:center!important}
-.store-trust-card strong{min-width:104px!important;margin:0!important;font-size:12.5px!important;color:#eef1f5!important}
-.store-trust-card span{font-size:11px!important;line-height:1.6!important;color:#8b98a9!important}
-/* plus section: same frame, same heading scale */
-#plus.site-section{padding:24px 0 26px!important}
-.psplus-note{margin-bottom:16px!important}
-/* search label gets the same rule treatment as the eyebrows */
-#lxSearchBar .lx-search-title{display:flex!important;align-items:center!important;gap:10px!important;font-size:11.5px!important;font-weight:800!important;color:#9aa8bb!important;margin:16px 2px 8px!important}
-#lxSearchBar .lx-search-title::after{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
-</style>
 </body>
 </html>
 

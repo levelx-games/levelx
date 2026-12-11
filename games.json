@@ -547,6 +547,246 @@
       "badge": "",
       "notes": [],
       "desc": "نسخة Ultimate من Grand Theft Auto VI، النسخة الأعلى من الإصدار الجديد في السلسلة."
+    },
+    {
+      "title": "inFAMOUS First Light",
+      "platform": "PS5 / PS4 • Primary / Secondary",
+      "cover": "covers/3ef272642a.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 250
+        },
+        {
+          "label": "PS4 Primary",
+          "price": 250
+        },
+        {
+          "label": "Secondary",
+          "price": 150
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "قصة قصيرة من عالم inFAMOUS، تلعب فيها بشخصية فيتش في مدينة سياتل بين قواها النيونية ومواجهات الشوارع."
+    },
+    {
+      "title": "Crash Team Racing Nitro-Fueled + Spyro Game Bundle",
+      "platform": "🎮 لعبتين • PS5 / PS4 • Primary / Secondary",
+      "cover": "covers/1764ad2fce.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 300
+        },
+        {
+          "label": "PS4 Primary",
+          "price": 175
+        },
+        {
+          "label": "Secondary",
+          "price": 150
+        }
+      ],
+      "badge": "",
+      "notes": [
+        "🇪🇬 اللعبة تدعم اللغة العربية"
+      ],
+      "desc": "باندل يضم لعبتين كاملتين: Crash Team Racing Nitro-Fueled وSpyro Reignited Trilogy، سباقات كارت وألعاب منصات في باقة واحدة."
+    },
+    {
+      "title": "Injustice 2",
+      "platform": "PS5 / PS4 • Primary / Secondary",
+      "cover": "covers/2909e2451d.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 150
+        },
+        {
+          "label": "PS4 Primary",
+          "price": 150
+        },
+        {
+          "label": "Secondary",
+          "price": 100
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "لعبة قتال بين أبطال وأشرار عالم DC، مع طور قصة وتطوير للدروع والأسلحة لكل شخصية."
+    },
+    {
+      "title": "Unravel Yarny Bundle",
+      "platform": "🎮 لعبتين • PS5 / PS4 • Primary / Secondary",
+      "cover": "covers/a91b4afa43.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 200
+        },
+        {
+          "label": "PS4 Primary",
+          "price": 50
+        },
+        {
+          "label": "Secondary",
+          "price": 50
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "باندل يضم Unravel وUnravel Two، ألغاز ومنصات في عالم من الخيوط والصوف، والجزء الثاني يدعم اللعب التعاوني."
+    },
+    {
+      "title": "Onimusha: Way of the Sword",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/72b270a2ec.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 2200
+        },
+        {
+          "label": "Secondary",
+          "price": 850
+        }
+      ],
+      "badge": "",
+      "notes": [
+        "🇪🇬 اللعبة تدعم اللغة العربية"
+      ],
+      "desc": "أكشن بالسيف في اليابان القديمة، بمحارب يواجه الأعداء والوحوش في مواجهات سريعة."
+    },
+    {
+      "title": "REANIMAL",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/d9ee39cfca.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 950
+        },
+        {
+          "label": "Secondary",
+          "price": 750
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "مغامرة رعب في عالم غريب، بين استكشاف الأماكن وهروب مستمر من مخلوقات خطيرة."
+    },
+    {
+      "title": "Black Myth: Wukong",
+      "platform": "PS5 • Primary",
+      "cover": "covers/5e570d173d.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 1250
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "أكشن ومغامرة مستوحاة من رحلة إلى الغرب، بشخصية قرد محارب بعصا وقدرات قتالية متنوعة."
+    },
+    {
+      "title": "TEKKEN 8",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/b02071e94d.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 750
+        },
+        {
+          "label": "Secondary",
+          "price": 500
+        }
+      ],
+      "badge": "",
+      "notes": [
+        "🇪🇬 اللعبة تدعم اللغة العربية"
+      ],
+      "desc": "جزء جديد من سلسلة Tekken، بمواجهات قتال فردي وشخصيات معروفة وطور قصة."
+    },
+    {
+      "title": "BeamNG.drive",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/6b2215f48f.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 800
+        },
+        {
+          "label": "Secondary",
+          "price": 600
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "محاكي قيادة وفيزياء، بعربات تتحطم وتتصرف بشكل واقعي على طرق مفتوحة."
+    },
+    {
+      "title": "Mortal Kombat 11 Ultimate",
+      "platform": "PS5 / PS4 • Primary / Secondary",
+      "cover": "covers/7da2f28874.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 150
+        },
+        {
+          "label": "PS4 Primary",
+          "price": 150
+        },
+        {
+          "label": "Secondary",
+          "price": 75
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "نسخة Ultimate من Mortal Kombat 11 بكل الشخصيات والإضافات، مع مواجهات قتال دموية وطور قصة."
+    },
+    {
+      "title": "WWE 2K24",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/d309555755.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 650
+        },
+        {
+          "label": "Secondary",
+          "price": 450
+        }
+      ],
+      "badge": "",
+      "notes": [
+        "🇪🇬 اللعبة تدعم اللغة العربية"
+      ],
+      "desc": "لعبة مصارعة WWE، بمباريات داخل الحلبة ونجوم الروستر وأطوار لعب متنوعة."
+    },
+    {
+      "title": "Assassin's Creed Shadows",
+      "platform": "PS5 • Primary / Secondary",
+      "cover": "covers/1068212441.jpg",
+      "editions": [
+        {
+          "label": "PS5 Primary",
+          "price": 1250
+        },
+        {
+          "label": "Secondary",
+          "price": 950
+        }
+      ],
+      "badge": "",
+      "notes": [],
+      "desc": "مغامرة تسلل وأكشن في اليابان الإقطاعية، بشخصيتين قابلتين للعب: ساموراي ونينجا."
     }
   ],
   "plus": [
@@ -663,5 +903,5 @@
     }
   ],
   "plusVersion": 2,
-  "updated_at": 1796946435504
+  "updated_at": 1796953732971
 }

@@ -185,15 +185,10 @@
     </div>
   </section>
 <div class="lx-facts" aria-label="معلومات سريعة">
-  <div class="lx-facts-row"><span class="lx-facts-k">Delivery</span><span class="lx-facts-v">تسليم خلال 35 دقيقة</span></div>
-  <div class="lx-facts-row"><span class="lx-facts-k">Payment</span><span class="lx-facts-v">فودافون كاش أو انستاباي</span></div>
-  <div class="lx-facts-row"><span class="lx-facts-k">Support</span><span class="lx-facts-v">دعم على واتساب</span></div>
+  <div class="lx-facts-row"><span class="lx-facts-dot"></span><span class="lx-facts-v">تسليم خلال 35 دقيقة</span></div>
+  <div class="lx-facts-row"><span class="lx-facts-dot"></span><span class="lx-facts-v">فودافون كاش أو انستاباي</span></div>
+  <div class="lx-facts-row"><span class="lx-facts-dot"></span><span class="lx-facts-v">دعم على واتساب</span></div>
 </div>
-<section class="lx-about" aria-label="مين إحنا">
-  <div class="lx-eyebrow"><span>About</span></div>
-  <p class="lx-about-strong">LEVEL X، متجر ألعاب PlayStation في مصر</p>
-  <p class="lx-about-body">ألعاب PS5 و PS4 واشتراكات PS Plus بالتفعيل، مع دعم على واتساب قبل الطلب وبعده. تختار اللعبة، تضيفها للسلة، وتبعت ملخص الطلب على واتساب، والدفع بفودافون كاش أو انستا باي أو تحويل بنكي.</p>
-</section>
 <div class="lx-search-title">🔎 دور على لعبتك بسرعة</div>
   <input class="search" id="search" placeholder="اكتب اسم اللعبة أو الاشتراك..." oninput="filterCards()">
   <div id="searchResultCount" class="search-result-count" aria-live="polite"></div>
@@ -215,6 +210,7 @@
 </section></div>
 
 <div class="lx-tab" data-lx-tab="contact">
+<p class="lx-about"><strong>LEVEL X</strong>، متجر ألعاب PlayStation في مصر. الطلب على واتساب، والدفع بفودافون كاش أو انستا باي.</p>
 <section id="contact" class="whatsapp-contact-section site-section" data-section="contact">
   <div class="whatsapp-contact-head">
     <div class="lx-eyebrow"><span>WhatsApp orders</span></div>
@@ -1922,20 +1918,14 @@ initStoreProFeatures();renderPlus();renderCart();
 #lxSearchBar .lx-search-title::after{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
 </style>
 <style id="lx-facts-about">
-/* ===== facts strip + who-we-are block: new content blocks only, no functional change ===== */
-.lx-facts{max-width:760px;margin:0 auto 22px;padding:0;border-top:1px solid var(--lx-rule);border-bottom:1px solid var(--lx-rule)}
-.lx-facts-row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--lx-rule-2)}
-.lx-facts-row:first-child{border-top:0}
-.lx-facts-k{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#6d7787;line-height:1;white-space:nowrap}
-.lx-facts-v{font-size:12.5px;font-weight:600;color:#aab4c4;line-height:1.6;letter-spacing:0}
-.lx-about{max-width:760px;margin:0 auto 24px;padding:0 2px}
-.lx-about-strong{font-size:clamp(17px,4.7vw,20px);font-weight:900;line-height:1.5;color:#fff;margin:0 0 7px;letter-spacing:0;text-shadow:none}
-.lx-about-body{font-size:13px;line-height:1.85;color:#93a0b3;margin:0;max-width:54ch}
-@media(min-width:640px){
- .lx-facts{display:grid;grid-template-columns:1fr 1fr 1fr}
- .lx-facts-row{grid-template-columns:1fr;gap:5px;padding:13px 16px;border-top:0;border-inline-start:1px solid var(--lx-rule-2)}
- .lx-facts-row:first-child{border-inline-start:0}
-}
+/* ===== thin facts strip under the hero + one-line who-we-are above contact. Content only. ===== */
+.lx-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:0 auto 18px;border-top:1px solid var(--lx-rule);border-bottom:1px solid var(--lx-rule)}
+.lx-facts-row{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 3px;border-inline-start:1px solid var(--lx-rule-2);min-width:0}
+.lx-facts-row:first-child{border-inline-start:0}
+.lx-facts-dot{width:4px;height:4px;border-radius:50%;background:#5f6d80;flex:0 0 4px}
+.lx-facts-v{font-size:10.5px;font-weight:700;color:#9aa8bb;line-height:1.35;letter-spacing:0;white-space:nowrap;overflow:visible}
+.lx-about{margin:0 0 18px;padding:12px 2px 0;border-top:1px solid var(--lx-rule);font-size:12.5px;line-height:1.75;color:#93a0b3;max-width:56ch}
+.lx-about strong{color:#eef1f5;font-weight:800}
 </style>
 
 </body>

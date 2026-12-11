@@ -1856,6 +1856,152 @@ initStoreProFeatures();renderPlus();renderCart();
 })();
 </script>
 <script id="lx-nav-offset-script">(function(){function s(){var h=document.querySelector('.header');var v=((h?h.offsetHeight:67)+0)+'px';document.documentElement.style.setProperty('--lx-hh',v);}s();window.addEventListener('resize',s);window.addEventListener('load',s);setTimeout(s,600);try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}window.addEventListener('load',function(){try{showSection((location.hash||'').replace('#','')||'games',{noHash:true});}catch(e){}});})();</script>
+<style id="lx-modern-concept">
+/* ===== LEVEL X modern concept: local preview only, not deployed ===== */
+:root{
+  --m-bg:#07080a;--m-surface:#0f1114;--m-surface-2:#14171b;
+  --m-line:rgba(255,255,255,.08);--m-line-2:rgba(255,255,255,.16);
+  --m-text:#f2f4f7;--m-muted:#98a1ad;--m-dim:#6d7683;
+  --m-accent:#e50914;
+  --m-r-card:14px;--m-r-btn:12px;
+}
+html,body{background:var(--m-bg)!important;color:var(--m-text)!important}
+body{letter-spacing:0}
+.header,.hero,.site-section,.lx-home-hero{background-color:transparent!important}
+
+/* ---- gloss off ---- */
+#products.grid .card::after,#products.grid .card::before{content:none!important;background:none!important;box-shadow:none!important}
+#products.grid .card .cover::before,#products.grid .card .cover::after{content:none!important;background:none!important}
+.lx-home-hero.lx-hero-a:after{content:none!important;display:none!important}
+.lx-home-hero.lx-hero-a{box-shadow:none!important}
+.lx-hero-mini span{animation:none!important;box-shadow:none!important;background:var(--m-accent)!important}
+
+/* ---- nav: flat, red underline for the active tab ---- */
+.lx-nav-item{
+  background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:0!important;color:var(--m-muted)!important;box-shadow:none!important;
+  padding:12px 8px!important;transform:none!important}
+.lx-nav-item:hover{border-color:transparent!important;border-bottom-color:var(--m-line-2)!important;transform:none!important}
+.lx-nav-item.active{background:transparent!important;color:var(--m-text)!important;border-color:transparent!important;border-bottom-color:var(--m-accent)!important;box-shadow:none!important}
+.lx-nav-item .lx-nav-copy b{font-size:12px!important;font-weight:700!important}
+.lx-nav-item .lx-nav-copy small{font-size:9.5px!important;color:var(--m-dim)!important;font-weight:600!important}
+
+/* ---- hero ---- */
+.lx-home-hero.lx-hero-a{
+  background:var(--m-surface)!important;border:1px solid var(--m-line)!important;
+  border-radius:18px!important;margin:18px 0 22px!important}
+.lx-home-hero.lx-hero-a .lx-hero-inner{padding:26px 18px 20px!important}
+.lx-home-hero.lx-hero-a .lx-hero-mini{
+  background:transparent!important;border:0!important;color:var(--m-dim)!important;
+  font-size:9.5px!important;letter-spacing:.18em!important;margin:0 auto 14px!important}
+.lx-home-hero.lx-hero-a .pill{
+  background:transparent!important;border:1px solid var(--m-line)!important;color:var(--m-muted)!important;
+  font-size:10.5px!important;padding:7px 12px!important;border-radius:999px!important;margin:0 auto 16px!important}
+.lx-home-hero.lx-hero-a h2{
+  font-size:33px!important;line-height:1.12!important;letter-spacing:-.02em!important;
+  font-weight:800!important;margin:0 0 12px!important;color:var(--m-text)!important}
+.lx-home-hero.lx-hero-a h2 .red{
+  background:none!important;-webkit-text-fill-color:var(--m-accent)!important;color:var(--m-accent)!important}
+.lx-home-hero.lx-hero-a .lead{font-size:12.5px!important;line-height:1.8!important;color:var(--m-muted)!important;margin:0 auto 18px!important}
+.lx-home-hero.lx-hero-a .buttons{gap:8px!important}
+.lx-home-hero.lx-hero-a .buttons .btn{
+  background:transparent!important;border:1px solid var(--m-line-2)!important;color:var(--m-text)!important;
+  border-radius:var(--m-r-btn)!important;min-height:44px!important;font-size:12.5px!important;font-weight:700!important;box-shadow:none!important}
+.lx-home-hero.lx-hero-a .buttons .primary{
+  background:var(--m-accent)!important;border-color:var(--m-accent)!important;color:#fff!important;
+  font-size:13.5px!important;font-weight:800!important;box-shadow:none!important}
+
+/* ---- search + filters ---- */
+input#search.search{
+  background:var(--m-surface)!important;border:1px solid var(--m-line)!important;color:var(--m-text)!important;
+  border-radius:var(--m-r-btn)!important;min-height:46px!important;font-size:13px!important}
+input#search.search::placeholder{color:var(--m-dim)!important}
+#lxSearchBar .lx-search-title{color:var(--m-dim)!important;font-size:10px!important;letter-spacing:.16em!important;text-transform:uppercase!important;font-weight:800!important}
+#lxSearchBar .lx-search-title::after{background:var(--m-line)!important}
+#storeFilterBar .store-filter-btn{
+  background:transparent!important;border:1px solid var(--m-line)!important;color:var(--m-muted)!important;
+  border-radius:999px!important;min-height:36px!important;font-size:11.5px!important;font-weight:700!important;padding:0 13px!important}
+#storeFilterBar .store-filter-btn.active{
+  background:rgba(229,9,20,.12)!important;border-color:rgba(229,9,20,.55)!important;color:#ff5a61!important}
+#storeFilterBar .store-filter-btn.active .lx-chip-n{background:rgba(229,9,20,.18)!important;color:#ff5a61!important}
+.lx-sort-btn{background:transparent!important;border:1px solid var(--m-line)!important;border-radius:var(--m-r-btn)!important;color:var(--m-text)!important;font-size:12px!important;min-height:40px!important;min-width:150px!important}
+.lx-sort-wrap{color:var(--m-dim)!important;font-size:11px!important}
+#lxCount,.lx-discovery-foot{color:var(--m-dim)!important;font-size:11px!important}
+
+/* ---- cards ---- */
+#products.grid{gap:14px!important}
+#products.grid .card{
+  background:var(--m-surface)!important;border:1px solid var(--m-line)!important;
+  border-radius:var(--m-r-card)!important;box-shadow:none!important;overflow:hidden!important}
+#products.grid .card:hover{transform:none!important;box-shadow:none!important;border-color:var(--m-line-2)!important}
+#products.grid .card .cover{background:#0b0d10!important}
+#products.grid .card .info{padding:10px 11px 11px!important;gap:5px!important}
+#products.grid .card h3{font-size:12.5px!important;font-weight:700!important;line-height:1.4!important;color:var(--m-text)!important;letter-spacing:0!important}
+#products.grid .card .info>p{font-size:10px!important;color:var(--m-dim)!important;font-weight:600!important}
+#products.grid .card .game-details-btn{
+  background:transparent!important;border:1px solid var(--m-line-2)!important;color:var(--m-text)!important;
+  border-radius:10px!important;min-height:34px!important;font-size:11.5px!important;font-weight:700!important;box-shadow:none!important}
+#products.grid .card .lx-plat-badge{
+  background:rgba(7,8,10,.78)!important;border:1px solid rgba(255,255,255,.14)!important;color:#e8ecf2!important;
+  border-radius:7px!important;font-size:8.5px!important;font-weight:800!important}
+#products.grid .card .new-badge,#products.grid .card .store-badge{
+  background:var(--m-accent)!important;color:#fff!important;border:0!important;border-radius:6px!important;font-size:8px!important;font-weight:800!important}
+#products.grid .card .lx-share{color:var(--m-dim)!important;background:transparent!important;border:0!important}
+
+/* ---- pay strip ---- */
+.lx-pay-strip{
+  background:transparent!important;border:0!important;border-top:1px solid var(--m-line)!important;
+  border-bottom:1px solid var(--m-line)!important;border-radius:0!important;color:var(--m-muted)!important;font-size:11px!important}
+.lx-pay-strip b{color:var(--m-text)!important}
+
+/* ---- section titles ---- */
+.psplus-title,#faq .lx-faq-title,.whatsapp-contact-head h2{
+  font-size:24px!important;line-height:1.25!important;letter-spacing:-.01em!important;font-weight:800!important;color:var(--m-text)!important}
+.psplus-note,#faq .lx-faq-sub,.whatsapp-contact-head p{font-size:12px!important;line-height:1.75!important;color:var(--m-muted)!important}
+#plus.site-section,#faq.site-section,#contact.site-section{padding:34px 0 38px!important}
+.lx-eyebrow{color:var(--m-dim)!important;font-size:9px!important;letter-spacing:.22em!important}
+.lx-eyebrow::after{background:var(--m-line)!important}
+
+/* ---- plus cards ---- */
+#plusList.plus-games-grid .ps-group{
+  background:var(--m-surface)!important;border:1px solid var(--m-line)!important;border-radius:var(--m-r-card)!important;box-shadow:none!important}
+#plusList.plus-games-grid .ps-group h3{color:var(--m-text)!important;font-size:14px!important;font-weight:700!important}
+#plusList.plus-games-grid .ps-group .region{color:var(--m-dim)!important;font-size:10.5px!important}
+#plusList .plus-details-btn,#plusList .game-details-btn{
+  background:transparent!important;border:1px solid var(--m-line-2)!important;color:var(--m-text)!important;
+  border-radius:10px!important;font-size:11.5px!important;font-weight:700!important;box-shadow:none!important;min-height:38px!important}
+
+/* ---- details sheet ---- */
+#gameDetailsModal .modal-box,#gameDetailsModal .details-modal{
+  background:#0c0e11!important;border:1px solid var(--m-line)!important;border-radius:18px 18px 0 0!important;box-shadow:none!important}
+#gameDetailsModal .details-title{grid-column:1/-1!important;margin:0 0 10px 0!important;padding:0!important;font-size:19px!important;font-weight:800!important;letter-spacing:-.01em!important;color:var(--m-text)!important;text-align:center!important}
+#gameDetailsModal .details-platform,#gameDetailsModal .details-description{color:var(--m-muted)!important;font-size:11.5px!important;line-height:1.8!important}
+#gameDetailsModal .details-price-row{
+  border:0!important;border-bottom:1px solid var(--m-line)!important;border-radius:0!important;
+  background:transparent!important;padding:13px 2px!important;min-height:56px!important;gap:10px!important}
+#gameDetailsModal .details-price-row>span{font-size:12px!important;font-weight:700!important;color:var(--m-muted)!important}
+#gameDetailsModal .details-price-row b{font-size:14px!important;font-weight:800!important;color:var(--m-text)!important}
+#gameDetailsModal .details-buy,#gameDetailsModal .details-price-row .details-buy{
+  background:var(--m-accent)!important;border:1px solid var(--m-accent)!important;color:#fff!important;
+  border-radius:10px!important;font-size:12px!important;font-weight:800!important;box-shadow:none!important;min-height:36px!important;padding:0 14px!important}
+#gameDetailsModal .details-coupon-input{background:var(--m-surface)!important;border:1px solid var(--m-line)!important;border-radius:10px!important;color:var(--m-text)!important}
+#gameDetailsModal .details-close{background:var(--m-surface-2)!important;border:1px solid var(--m-line)!important;color:var(--m-text)!important}
+
+/* ---- cart ---- */
+#cartPanel{background:#0a0b0d!important;border-inline-start:1px solid var(--m-line)!important;box-shadow:none!important}
+#cartPanel .cart-title,#cartPanel h3{color:var(--m-text)!important;font-size:15px!important;font-weight:800!important}
+#cartPanel .cart-item{border-bottom:1px solid var(--m-line)!important;background:transparent!important;border-radius:0!important}
+#cartPanel .cart-total,.cart-panel .cart-total{color:var(--m-text)!important;font-size:15px!important;font-weight:800!important}
+#cartPanel .checkout,#cartPanel .cart-checkout,.cart-panel .checkout{
+  background:var(--m-accent)!important;border:1px solid var(--m-accent)!important;color:#fff!important;
+  border-radius:var(--m-r-btn)!important;font-weight:800!important;box-shadow:none!important}
+#cartPanel .cart-total,.cart-panel .cart-total{color:var(--m-text)!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.01em!important}
+#cartPanel .cart-item-name,#cartPanel .cart-item b{font-size:12.5px!important;font-weight:700!important;color:var(--m-text)!important}
+
+/* ---- primary buttons anywhere ---- */
+.btn.primary,.primary{background:var(--m-accent)!important;border-color:var(--m-accent)!important;color:#fff!important;box-shadow:none!important}
+
+</style>
 </body>
 </html>
 

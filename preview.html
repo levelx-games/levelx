@@ -431,7 +431,7 @@
 
 <div class="lx-tab" data-lx-tab="plus">
 <section id="plus" class="plus-section site-section" data-section="plus">
-    <div class="lx-eyebrow"><span>PlayStation Plus</span></div>
+    <div class="lx-eyebrow lx-eyebrow-c"><span>Subscriptions</span></div>
     <h2 class="psplus-title">☆ PlayStation Plus</h2>
     <p class="psplus-note">أسعار PS Plus — Primary و Secondary. التفعيل خلال 35 دقيقة.</p>
     <div class="lx-pay-strip">💳 الدفع: <b>فودافون كاش</b> • <b>انستا باي</b> • <b>تحويل بنكي</b> — أكّد طريقة الدفع معانا على واتساب قبل ما تحوّل.</div>
@@ -1866,6 +1866,8 @@ initStoreProFeatures();renderPlus();renderCart();
 .lx-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#7d8a9c;line-height:1}
 .lx-eyebrow>span{white-space:nowrap}
 .lx-eyebrow::after{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
+.lx-eyebrow-c{justify-content:center}
+.lx-eyebrow-c::before{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
 .whatsapp-contact-head .lx-eyebrow{justify-content:center}
 .whatsapp-contact-head .lx-eyebrow::before{content:"";flex:1 1 auto;height:1px;background:var(--lx-rule)}
 /* one heading scale for every section title */
@@ -1881,7 +1883,7 @@ initStoreProFeatures();renderPlus();renderCart();
 #faq details[open]{border-top-color:var(--lx-rule-2)!important}
 #faq summary{position:relative!important;padding:15px 36px 15px 28px!important;font-size:13.5px!important;font-weight:800!important;line-height:1.55!important;color:#eef1f5!important}
 #faq summary::before{content:counter(lxf,decimal-leading-zero);left:auto!important;right:0!important;top:16px!important;font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;color:#5f6d80!important;font-variant-numeric:tabular-nums}
-#faq details[open] summary::before{color:#e50914!important}
+#faq details[open] summary::before{content:counter(lxf,decimal-leading-zero)!important;color:#e50914!important}
 #faq summary::after{content:"+";position:absolute;left:2px;top:14px;font-size:15px;font-weight:700;color:#8d9bb0;line-height:1.2}
 #faq details[open] summary::after{content:"\2212";color:#e50914}
 #faq .lx-faq-a{padding:0 36px 16px 28px!important;font-size:12.5px!important;line-height:1.85!important;color:#aeb9c9!important}

@@ -30,8 +30,8 @@
 .lx-divider{height:1px;background:var(--lx-border);margin:10px 0}
 .lx-flex-1{flex:1;min-width:0}
 .lx-text-white{color:var(--lx-white)}
-/* buttons must inherit the page font (UA default shrank the cart control) */
-button{font:inherit}
+/* the cart control is a real <button> now: pin the box the div used to get from its content */
+.cart{min-width:44px;min-height:44px}
 /* 44px touch target without moving anything */
 .lx-f-install{position:relative}
 .lx-f-install:after{content:"";position:absolute;inset:-1px;border-radius:inherit}

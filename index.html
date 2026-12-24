@@ -449,7 +449,7 @@ try{var _o=JSON.parse(localStorage.getItem("lx_data"));if(_o&&Array.isArray(_o.g
 function okItem(c){if(!Array.isArray(c)||c.length!=4||!(c[3]>0))return false;
  return G.some(function(g){return g.title==c[0]&&g.editions.some(function(e){return e.label==c[1]&&e.price==c[2]})})||P.some(function(p){return p.title==c[0]&&p.rows.some(function(r){return r.size+" "+r.kind==c[1]&&r.price==c[2]})})}
 function loadCart(){try{var c=JSON.parse(localStorage.getItem("lx_cart"));return Array.isArray(c)?c.filter(okItem):[]}catch(e){return[]}}
-var cur="EGP",flt="all",cart=loadCart(),CODES={"SH10":0.1},promo="",sel=G.map(function(){return 0}),mi=-1,ms=0;
+var cur="EGP",flt="all",cart=loadCart(),CODES={"SYB10":0.1},promo="",sel=G.map(function(){return 0}),mi=-1,ms=0;
 var $=function(i){return document.getElementById(i)};
 var OV={EUR:"🇪🇺",XAF:"",XOF:"",XCD:"",XPF:"",ANG:"🇨🇼"};
 function flag(c){return C[c][1]||OV[c]||String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1))}
